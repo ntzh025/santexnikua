@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Мем-рулетка — 10 картинок</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, system-ui, sans-serif;
+    background: radial-gradient(circle at top, #1f2547, #0d0f1e);
+    color: #fff; min-height: 100vh; padding: 14px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  h1 { font-size: 20px; margin-bottom: 6px; text-align: center; }
+  .balance { font-size: 16px; background: #2a2f55; padding: 6px 14px; border-radius: 10px; margin-bottom: 8px; }
+  .balance b { color: #f1c40f; }
+
+  .goal { font-size: 13px; opacity: .85; margin-bottom: 10px; width: 100%; max-width: 340px; }
+  .progress { height: 10px; background: #2a2f55; border-radius: 6px; overflow: hidden; margin-top: 4px; }
+  .progress > div { height: 100%; background: linear-gradient(90deg, #4a90e2, #f1c40f); width: 0%; transition: width .4s; }
+
+  .wheel-wrap { position: relative; width: min(88vw, 340px); height: min(88vw, 340px); margin: 0 auto 14px; }
+  canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 30px rgba(120,140,255,0.25); transition: transform 3.6s cubic-bezier(.17,.67,.12,1); }
+  .pointer { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid #ff4757; z-index: 10; filter: drop-shadow(0 0 6px #ff4757); }
+
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  button { padding: 12px 22px; font-size: 15px; border: none; border-radius: 10px; background: #ff4757; color: #fff; cursor: pointer; transition: transform .1s, opacity .2s; touch-action: manipulation; }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.secondary { background: #2a2f55; }
+
+  .result { margin-top: 12px; text-align: center; min-height: 80px; font-size: 16px; width: 100%; max-width: 360px; }
+  .result img { width: 70px; height: 70px; object-fit: cover; border-radius: 10px; display: block; margin: 0 auto 6px; }
+  .result .name { font-weight: bold; font-size: 17px; margin-bottom: 3px; }
+  .result .meta { font-size: 13px; opacity: .8; }
+
+  h2 { font-size: 17px; margin: 18px 0 10px; align-self: flex-start; width: 100%; max-width: 500px; }
+  .inventory { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; width: 100%; max-width: 500px; }
+  .card { background: #1a1e3a; border-radius: 10px; padding: 8px 6px; text-align: center; border-left: 3px solid #b0b0b0; font-size: 12px; }
+  .card.rare { border-left-color: #4a90e2; }
+  .card.epic { border-left-color: #9b59b6; }
+  .card.legendary { border-left-color: #f1c40f; }
+  .card img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; background: #2a2f55; }
+  .card .name { font-weight: bold; margin: 2px 0; font-size: 11px; line-height: 1.2; }
+  .card .value { opacity: .7; font-size: 11px; }
+
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #f1c40f; color: #1a1e3a; padding: 12px 20px; border-radius: 10px; font-weight: bold; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 100; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <h1>🎰 Мем-рулетка</h1>
+  <div class="balance">Кристаллы: <b id="balance">0</b> / 1000</div>
+
+  <div class="goal">
+    Цель: собрать 1000 кристаллов
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="340" height="340"></canvas>
+  </div>
+
+  <div class="buttons">
+    <button id="spinBtn">Крутить (50)</button>
+    <button id="resetBtn" class="secondary">Сброс</button>
+  </div>
+
+  <div id="result" class="result"></div>
+
+  <h2>🎒 Коллекция</h2>
+  <div id="inventory" class="inventory"></div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+// ===== НАСТРОЙКИ =====
+const SPIN_COST = 50;          // стоимость прокрута
+const START_BALANCE = 100;     // стартовый баланс
+const GOAL = 1000;             // цель
+
+// ===== ВАШИ 10 КАРТИНОК =====
+// Замените URL на свои. Можно использовать ссылки с GitHub (raw.githubusercontent.com)
+// или загрузить картинки в папку images рядом с index.html и писать "images/1.png"
+const MEMES = [
+  { id: 1,  name: "Мем 1",  img: "https://via.placeholder.com/128/8a8a8a/ffffff?text=1",  rarity: "common",    value: 30,   weight: 30, color: "#8a8a8a" },
+  { id: 2,  name: "Мем 2",  img: "https://via.placeholder.com/128/6f6f6f/ffffff?text=2",  rarity: "common",    value: 40,   weight: 25, color: "#6f6f6f" },
+  { id: 3,  name: "Мем 3",  img: "https://via.placeholder.com/128/7a7a7a/ffffff?text=3",  rarity: "common",    value: 50,   weight: 20, color: "#7a7a7a" },
+  { id: 4,  name: "Мем 4",  img: "https://via.placeholder.com/128/4a90e2/ffffff?text=4",  rarity: "rare",      value: 120,  weight: 10, color: "#4a90e2" },
+  { id: 5,  name: "Мем 5",  img: "https://via.placeholder.com/128/3b78c4/ffffff?text=5",  rarity: "rare",      value: 150,  weight: 8,  color: "#3b78c4" },
+  { id: 6,  name: "Мем 6",  img: "https://via.placeholder.com/128/5a9bd4/ffffff?text=6",  rarity: "rare",      value: 180,  weight: 6,  color: "#5a9bd4" },
+  { id: 7,  name: "Мем 7",  img: "https://via.placeholder.com/128/9b59b6/ffffff?text=7",  rarity: "epic",      value: 300,  weight: 4,  color: "#9b59b6" },
+  { id: 8,  name: "Мем 8",  img: "https://via.placeholder.com/128/8546a0/ffffff?text=8",  rarity: "epic",      value: 400,  weight: 3,  color: "#8546a0" },
+  { id: 9,  name: "Мем 9",  img: "https://via.placeholder.com/128/b07ad0/ffffff?text=9",  rarity: "epic",      value: 500,  weight: 2,  color: "#b07ad0" },
+  { id: 10, name: "Мем 10", img: "https://via.placeholder.com/128/f1c40f/1a1e3a?text=10", rarity: "legendary", value: 900,  weight: 1,  color: "#f1c40f" },
+];
+
+const RARITY_LABEL = {
+  common: "Обычный",
+  rare: "Редкий",
+  epic: "Эпический",
+  legendary: "Легендарный",
+};
+
+// Стартовая картинка (выдаётся при первом входе)
+const STARTER_MEME = { id: 0, name: "Стартовый мем", img: "https://via.placeholder.com/128/2a2f55/ffffff?text=Start", rarity: "common", value: 10 };
+
+// ===== СОСТОЯНИЕ =====
+let state = { balance: START_BALANCE, inventory: [STARTER_MEME], won: false };
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("meme_roulette_v2");
+    if (raw) state = JSON.parse(raw);
+  } catch (e) {}
+  if (typeof state.balance !== "number") state.balance = START_BALANCE;
+  if (!Array.isArray(state.inventory) || !state.inventory.length) state.inventory = [STARTER_MEME];
+  if (typeof state.won !== "boolean") state.won = false;
+}
+function saveState() { localStorage.setItem("meme_roulette_v2", JSON.stringify(state)); }
+
+// ===== ЗАГРУЗКА КАРТИНОК ДЛЯ КОЛЕСА =====
+const images = {};
+let imagesReady = 0;
+MEMES.forEach((m) => {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => { imagesReady++; drawWheel(currentRotation); };
+  img.onerror = () => { imagesReady++; drawWheel(currentRotation); };
+  img.src = m.img;
+  images[m.id] = img;
+});
+
+// ===== КОЛЕСО =====
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const N = MEMES.length;
+const ARC = (2 * Math.PI) / N;
+let currentRotation = 0;
+
+function drawWheel(rotation = 0) {
+  const size = canvas.width;
+  const cx = size / 2, cy = size / 2, r = size / 2 - 6;
+  ctx.clearRect(0, 0, size, size);
+  for (let i = 0; i < N; i++) {
+    const start = i * ARC + rotation;
+    const end = start + ARC;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, end);
+    ctx.fillStyle = MEMES[i].color;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.6)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // картинка мема на секторе
+    const img = images[MEMES[i].id];
+    const midAngle = start + ARC / 2;
+    const imgR = r * 0.72;
+    const ix = cx + Math.cos(midAngle) * imgR;
+    const iy = cy + Math.sin(midAngle) * imgR;
+    const imgSize = r * 0.28;
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ix, iy, imgSize / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(img, ix - imgSize / 2, iy - imgSize / 2, imgSize, imgSize);
+      ctx.restore();
+    } else {
+      // fallback — номер мема
+      ctx.save();
+      ctx.fillStyle = "#fff";
+      ctx.font = `bold ${Math.floor(r * 0.12)}px system-ui`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(MEMES[i].id, ix, iy);
+      ctx.restore();
+    }
+  }
+}
+drawWheel();
+
+// ===== UI =====
+const balanceEl = document.getElementById("balance");
+const progressBar = document.getElementById("progressBar");
+const resultEl = document.getElementById("result");
+const inventoryEl = document.getElementById("inventory");
+const spinBtn = document.getElementById("spinBtn");
+const resetBtn = document.getElementById("resetBtn");
+const toastEl = document.getElementById("toast");
+
+function showToast(text) {
+  toastEl.textContent = text;
+  toastEl.classList.add("show");
+  setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+function render() {
+  balanceEl.textContent = state.balance;
+  const pct = Math.min(100, (state.balance / GOAL) * 100);
+  progressBar.style.width = pct + "%";
+
+  inventoryEl.innerHTML = "";
+  for (const item of [...state.inventory].reverse()) {
+    const div = document.createElement("div");
+    div.className = `card ${item.rarity}`;
+    div.innerHTML = `
+      <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">
+      <div class="name">${item.name}</div>
+      <div class="value">${item.value} кр.</div>
+    `;
+    inventoryEl.appendChild(div);
+  }
+
+  spinBtn.disabled = state.balance < SPIN_COST || state.won;
+  if (state.won) spinBtn.textContent = "🏆 Цель достигнута!";
+  else spinBtn.textContent = `Крутить (${SPIN_COST})`;
+}
+
+function pickMeme() {
+  const total = MEMES.reduce((s, x) => s + x.weight, 0);
+  let r = Math.random() * total;
+  for (const m of MEMES) {
+    r -= m.weight;
+    if (r <= 0) return m;
+  }
+  return MEMES[0];
+}
+
+// ===== КРУТКА =====
+let spinning = false;
+spinBtn.onclick = () => {
+  if (spinning || state.won) return;
+  if (state.balance < SPIN_COST) {
+    resultEl.innerHTML = '<div style="color:#ff4757">Не хватает кристаллов!</div>';
+    return;
+  }
+
+  spinning = true;
+  spinBtn.disabled = true;
+  resultEl.textContent = "Крутим...";
+
+  state.balance -= SPIN_COST;
+  const meme = pickMeme();
+  state.balance += meme.value;
+  state.inventory.push({ ...meme, ts: Date.now() });
+
+  // проверка цели
+  if (state.balance >= GOAL && !state.won) {
+    state.won = true;
+  }
+  saveState();
+  render();
+
+  const index = MEMES.findIndex((m) => m.id === meme.id);
+  const targetRotation =
+    currentRotation +
+    2 * Math.PI * (4 + Math.random() * 2) +
+    (2 * Math.PI - index * ARC - ARC / 2);
+
+  canvas.style.transform = `rotate(${targetRotation}rad)`;
+
+  setTimeout(() => {
+    canvas.style.transition = "none";
+    currentRotation = targetRotation % (2 * Math.PI);
+    drawWheel(currentRotation);
+    canvas.style.transform = "rotate(0rad)";
+    requestAnimationFrame(() => {
+      canvas.style.transition = "transform 3.6s cubic-bezier(.17,.67,.12,1)";
+    });
+
+    resultEl.innerHTML = `
+      <img src="${meme.img}" alt="${meme.name}" onerror="this.style.display='none'">
+      <div class="name" style="color:${meme.color}">${meme.name}</div>
+      <div class="meta">${RARITY_LABEL[meme.rarity]} • +${meme.value} кристаллов</div>
+    `;
+    spinning = false;
+    render();
+
+    if (state.won) {
+      setTimeout(() => showToast("🏆 Победа! Ты собрал 1000 кристаллов!"), 400);
+    } else if (state.balance < SPIN_COST) {
+      setTimeout(() => showToast("Кристаллы кончились. Нажми «Сброс»."), 400);
+    }
+  }, 3700);
+};
+
+resetBtn.onclick = () => {
+  state = { balance: START_BALANCE, inventory: [STARTER_MEME], won: false };
+  saveState();
+  render();
+  resultEl.innerHTML = "";
+  showToast("Прогресс сброшен. Старт: 100 кристаллов");
+};
+
+// ===== СТАРТ =====
+loadState();
+render();
+</script>
+</body>
+</html>
