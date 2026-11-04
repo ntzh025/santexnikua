@@ -6,72 +6,56 @@
 <title>Мем-Апгрейдер</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { overscroll-behavior: none; }
+html { background: #0a0c1f; }
 body {
   font-family: -apple-system, system-ui, sans-serif;
-  background: #0a0c1f;
-  color: #fff; min-height: 100vh; padding: 10px;
+  background: transparent; color: #fff; min-height: 100vh; padding: 10px;
   display: flex; flex-direction: column; align-items: center;
   position: relative; overflow-x: hidden;
 }
-
-/* Анимированный фон */
 body::before {
-  content: ""; position: fixed; inset: -20%;
+  content: ""; position: fixed; inset: -20%; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(circle at 20% 20%, rgba(155, 89, 182, .25), transparent 50%),
-    radial-gradient(circle at 80% 30%, rgba(74, 144, 226, .2), transparent 50%),
-    radial-gradient(circle at 50% 90%, rgba(241, 196, 15, .15), transparent 50%);
+    radial-gradient(circle at 20% 20%, rgba(155,89,182,.3), transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(74,144,226,.25), transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(241,196,15,.18), transparent 50%);
   animation: bgShift 20s ease-in-out infinite alternate;
-  z-index: -1; pointer-events: none;
 }
 @keyframes bgShift {
   0%   { transform: translate(0, 0) scale(1); }
   50%  { transform: translate(-3%, 2%) scale(1.05); }
   100% { transform: translate(3%, -2%) scale(1); }
 }
-
 header {
   display: flex; justify-content: space-between; align-items: center;
-  width: 100%; max-width: 500px; margin-bottom: 8px; gap: 6px; z-index: 1;
+  width: 100%; max-width: 500px; margin-bottom: 8px; gap: 6px; z-index: 1; position: relative;
 }
 h1 { font-size: 16px; background: linear-gradient(90deg, #f1c40f, #ff4757, #9b59b6);
      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-.admin-btn {
-  background: rgba(42, 47, 85, .8); border: 1px solid rgba(255,255,255,.1);
-  color: #fff; padding: 7px 12px; border-radius: 10px; cursor: pointer; font-size: 14px;
-  backdrop-filter: blur(10px);
-  transition: transform .15s, background .2s;
+.hbtn {
+  background: rgba(42,47,85,.85); border: 1px solid rgba(255,255,255,.1);
+  color: #fff; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 14px;
+  backdrop-filter: blur(10px); touch-action: manipulation;
 }
-.admin-btn:active { transform: scale(.95); background: rgba(42, 47, 85, 1); }
-
-.balance-row { display: flex; gap: 8px; width: 100%; max-width: 500px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; z-index: 1; }
+.hbtn:active { transform: scale(.95); }
+.balance-row { display: flex; gap: 8px; width: 100%; max-width: 500px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; z-index: 1; position: relative; }
 .badge {
-  background: rgba(26, 30, 58, .8); border: 1px solid rgba(255,255,255,.08);
+  background: rgba(26,30,58,.85); border: 1px solid rgba(255,255,255,.08);
   padding: 6px 14px; border-radius: 10px; font-size: 14px; backdrop-filter: blur(10px);
   display: flex; gap: 6px; align-items: center;
 }
 .badge b { color: #f1c40f; font-size: 15px; }
 .badge .bump { animation: bump .4s ease; }
-@keyframes bump {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.25); color: #2ed573; }
-}
-
+@keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25);color:#2ed573} }
 .tabs { display: flex; gap: 4px; width: 100%; max-width: 500px; margin-bottom: 10px; padding: 4px;
-        background: rgba(15, 18, 48, .7); border-radius: 12px; backdrop-filter: blur(10px); z-index: 1; }
+        background: rgba(15,18,48,.7); border-radius: 12px; backdrop-filter: blur(10px); z-index: 1; position: relative; }
 .tab {
   flex: 1; padding: 10px 4px; border: none; border-radius: 9px; background: transparent;
   color: rgba(255,255,255,.6); cursor: pointer; font-size: 13px; font-weight: 600;
-  transition: all .2s;
+  transition: all .2s; touch-action: manipulation;
 }
-.tab.active {
-  background: linear-gradient(135deg, #ff4757, #c92a3e);
-  color: #fff; box-shadow: 0 4px 15px rgba(255, 71, 87, .4);
-}
-
-/* ===== ГЛАВНЫЙ ЭКРАН ===== */
-.tab-content { width: 100%; max-width: 500px; display: none; }
+.tab.active { background: linear-gradient(135deg, #ff4757, #c92a3e); color: #fff; box-shadow: 0 4px 15px rgba(255,71,87,.4); }
+.tab-content { width: 100%; max-width: 500px; display: none; z-index: 1; position: relative; }
 .tab-content.active { display: block; animation: fadeIn .3s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -79,87 +63,62 @@ h1 { font-size: 16px; background: linear-gradient(90deg, #f1c40f, #ff4757, #9b59
 .slot {
   flex: 1; min-height: 105px; border-radius: 14px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 8px; cursor: pointer; position: relative; overflow: hidden;
+  padding: 8px; position: relative; overflow: hidden;
   background: linear-gradient(145deg, #14183a, #0b0e28);
   border: 2px solid rgba(255,255,255,.08);
-  transition: border-color .3s, box-shadow .3s, transform .15s;
+  transition: border-color .3s, box-shadow .3s;
 }
-.slot.filled {
-  border-color: #4a90e2;
-  box-shadow: 0 0 20px rgba(74, 144, 226, .35), inset 0 0 20px rgba(74, 144, 226, .1);
-}
-.slot.target.filled {
-  border-color: #ff4757;
-  box-shadow: 0 0 20px rgba(255, 71, 87, .35), inset 0 0 20px rgba(255, 71, 87, .1);
-}
+.slot.filled { border-color: #4a90e2; box-shadow: 0 0 20px rgba(74,144,226,.35), inset 0 0 20px rgba(74,144,226,.1); }
+.slot.target.filled { border-color: #ff4757; box-shadow: 0 0 20px rgba(255,71,87,.35), inset 0 0 20px rgba(255,71,87,.1); }
 .slot .empty-label { opacity: .35; font-size: 11px; text-align: center; line-height: 1.4; }
 .slot .emoji { font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
-.slot img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; display: block;
-            box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.slot img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; display: block; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
 .slot .name { font-size: 11px; margin-top: 4px; text-align: center; line-height: 1.1; font-weight: 600; }
 .slot .value { font-size: 11px; color: #f1c40f; margin-top: 2px; font-weight: 700; }
-.slot .slot-label {
-  position: absolute; top: 4px; left: 6px; font-size: 9px; opacity: .5; letter-spacing: 1px;
-}
+.slot .slot-label { position: absolute; top: 4px; left: 6px; font-size: 9px; opacity: .5; letter-spacing: 1px; }
 .arrow { font-size: 22px; opacity: .5; color: #f1c40f; animation: arrowPulse 1.5s ease-in-out infinite; }
-@keyframes arrowPulse { 0%, 100% { opacity: .3; } 50% { opacity: .8; } }
+@keyframes arrowPulse { 0%,100%{opacity:.3} 50%{opacity:.8} }
 
-/* ===== КОЛЕСО ===== */
 .wheel-wrap {
   position: relative; width: min(94vw, 360px); height: min(94vw, 360px);
   margin: 6px auto 14px;
-  filter: drop-shadow(0 0 20px rgba(241, 196, 15, .35));
+  filter: drop-shadow(0 0 20px rgba(241,196,15,.35));
   animation: glowPulse 3s ease-in-out infinite;
 }
 @keyframes glowPulse {
-  0%, 100% { filter: drop-shadow(0 0 15px rgba(241, 196, 15, .3)); }
-  50% { filter: drop-shadow(0 0 35px rgba(241, 196, 15, .6)); }
+  0%,100% { filter: drop-shadow(0 0 15px rgba(241,196,15,.3)); }
+  50% { filter: drop-shadow(0 0 35px rgba(241,196,15,.6)); }
 }
-canvas {
-  width: 100%; height: 100%; border-radius: 50%;
-  transition: transform 4s cubic-bezier(.15,.65,.1,1);
-  background: #1a1e3a;
-}
+canvas { width: 100%; height: 100%; border-radius: 50%; transition: transform 4s cubic-bezier(.15,.65,.1,1); background: #1a1e3a; }
 .pointer {
   position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
   width: 0; height: 0;
   border-left: 16px solid transparent; border-right: 16px solid transparent;
   border-top: 32px solid #f1c40f; z-index: 10;
-  filter: drop-shadow(0 4px 12px rgba(241, 196, 15, .9));
+  filter: drop-shadow(0 4px 12px rgba(241,196,15,.9));
   animation: pointerBob 1.8s ease-in-out infinite;
 }
-@keyframes pointerBob {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(2px); }
-}
+@keyframes pointerBob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(2px)} }
 .center-label {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  text-align: center; pointer-events: none; z-index: 5;
-  text-shadow: 0 2px 10px rgba(0,0,0,.8);
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center; pointer-events: none; z-index: 5; text-shadow: 0 2px 10px rgba(0,0,0,.8);
 }
 .center-label .pct {
   font-size: 36px; font-weight: 900;
   background: linear-gradient(135deg, #fff, #f1c40f);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  line-height: 1;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
 }
 .center-label .sub { font-size: 10px; opacity: .7; letter-spacing: 2px; margin-top: 2px; }
 
-/* ===== ШАНСЫ ===== */
 .chance-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; width: 100%; }
 .chance-btn {
   flex: 1; min-width: 52px; padding: 10px 2px; border: none; border-radius: 10px;
-  background: rgba(42, 47, 85, .8); color: rgba(255,255,255,.7); cursor: pointer;
+  background: rgba(42,47,85,.8); color: rgba(255,255,255,.7); cursor: pointer;
   font-size: 13px; font-weight: 700; transition: all .2s;
-  border: 1px solid rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.06); touch-action: manipulation;
 }
-.chance-btn.active {
-  background: linear-gradient(135deg, #f1c40f, #e67e22);
-  color: #1a1e3a; box-shadow: 0 4px 15px rgba(241, 196, 15, .5);
-  transform: translateY(-1px);
-}
+.chance-btn.active { background: linear-gradient(135deg, #f1c40f, #e67e22); color: #1a1e3a; box-shadow: 0 4px 15px rgba(241,196,15,.5); transform: translateY(-1px); }
 .chance-btn:active { transform: scale(.96); }
-
 .chance-info { text-align: center; font-size: 12px; opacity: .85; margin-bottom: 10px; min-height: 16px; }
 
 button.big {
@@ -167,74 +126,57 @@ button.big {
   background: linear-gradient(135deg, #ff4757, #c92a3e);
   color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
   text-transform: uppercase; letter-spacing: 1px;
-  box-shadow: 0 6px 25px rgba(255, 71, 87, .4);
-  transition: transform .15s, box-shadow .2s, filter .2s;
-  position: relative; overflow: hidden;
+  box-shadow: 0 6px 25px rgba(255,71,87,.4);
+  transition: transform .15s, box-shadow .2s;
+  position: relative; overflow: hidden; touch-action: manipulation;
 }
 button.big::before {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
-  transform: translateX(-100%);
-  animation: shine 2.5s ease-in-out infinite;
+  transform: translateX(-100%); animation: shine 2.5s ease-in-out infinite;
 }
-@keyframes shine { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes shine { 0%,60%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
 button.big:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
 button.big:disabled::before { animation: none; }
 button.big:active:not(:disabled) { transform: scale(.97); }
 
-.result {
-  margin-top: 10px; text-align: center; min-height: 34px;
-  font-size: 15px; font-weight: 700; line-height: 1.3;
-  transition: all .3s;
-}
-.result.win { color: #2ed573; text-shadow: 0 0 20px rgba(46, 213, 115, .6); }
-.result.lose { color: #ff4757; text-shadow: 0 0 20px rgba(255, 71, 87, .6); }
+.result { margin-top: 10px; text-align: center; min-height: 34px; font-size: 15px; font-weight: 700; line-height: 1.3; transition: all .3s; }
+.result.win { color: #2ed573; text-shadow: 0 0 20px rgba(46,213,115,.6); }
+.result.lose { color: #ff4757; text-shadow: 0 0 20px rgba(255,71,87,.6); }
 
-/* ===== РЯД СКИНОВ ВНИЗУ ===== */
-.owned-wrap { margin-top: 14px; padding: 10px; background: rgba(15, 18, 48, .6);
-              border-radius: 14px; border: 1px solid rgba(255,255,255,.05); }
-.owned-title {
-  font-size: 12px; opacity: .7; margin-bottom: 8px; font-weight: 600;
-  display: flex; justify-content: space-between;
-}
+.owned-wrap { margin-top: 14px; padding: 10px; background: rgba(15,18,48,.6); border-radius: 14px; border: 1px solid rgba(255,255,255,.05); }
+.owned-title { font-size: 12px; opacity: .7; margin-bottom: 8px; font-weight: 600; display: flex; justify-content: space-between; }
 .owned-row {
   display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
-  scrollbar-width: thin; scrollbar-color: rgba(241, 196, 15, .4) transparent;
-  scroll-behavior: smooth;
+  scrollbar-width: thin; scrollbar-color: rgba(241,196,15,.4) transparent; scroll-behavior: smooth;
 }
 .owned-row::-webkit-scrollbar { height: 4px; }
-.owned-row::-webkit-scrollbar-thumb { background: rgba(241, 196, 15, .4); border-radius: 2px; }
+.owned-row::-webkit-scrollbar-thumb { background: rgba(241,196,15,.4); border-radius: 2px; }
 .skin-chip {
   flex: 0 0 82px; padding: 8px 4px; border-radius: 10px; cursor: pointer;
   background: linear-gradient(145deg, #14183a, #0b0e28);
   border: 2px solid rgba(255,255,255,.08);
   text-align: center; transition: transform .15s, border-color .2s, box-shadow .2s;
-  position: relative;
+  position: relative; touch-action: manipulation;
 }
 .skin-chip:active { transform: scale(.95); }
-.skin-chip.selected {
-  border-color: #f1c40f;
-  animation: selectedPulse 1.5s ease-in-out infinite;
-}
+.skin-chip.selected { border-color: #f1c40f; animation: selectedPulse 1.5s ease-in-out infinite; }
 @keyframes selectedPulse {
-  0%, 100% { box-shadow: 0 0 0 2px rgba(241, 196, 15, .6), 0 0 15px rgba(241, 196, 15, .4); }
-  50% { box-shadow: 0 0 0 3px rgba(241, 196, 15, 1), 0 0 30px rgba(241, 196, 15, .8); }
+  0%,100% { box-shadow: 0 0 0 2px rgba(241,196,15,.6), 0 0 15px rgba(241,196,15,.4); }
+  50% { box-shadow: 0 0 0 3px rgba(241,196,15,1), 0 0 30px rgba(241,196,15,.8); }
 }
 .skin-chip .emoji { font-size: 26px; line-height: 1; }
 .skin-chip img { width: 40px; height: 40px; object-fit: cover; border-radius: 7px; display: block; margin: 0 auto; }
-.skin-chip .name { font-size: 10px; margin-top: 3px; font-weight: 600; line-height: 1.1;
-                   overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.skin-chip .name { font-size: 10px; margin-top: 3px; font-weight: 600; line-height: 1.1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .skin-chip .value { font-size: 10px; color: #f1c40f; font-weight: 700; margin-top: 1px; }
 .owned-empty { text-align: center; padding: 20px; opacity: .5; font-size: 13px; }
 
-/* ===== КАРТОЧКИ ИНВЕНТАРЯ / МАГАЗИНА ===== */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
 .card {
   background: linear-gradient(145deg, #14183a, #0b0e28); border-radius: 12px; padding: 8px;
   text-align: center; border: 2px solid rgba(255,255,255,.06);
   display: flex; flex-direction: column; align-items: center; gap: 3px;
-  transition: transform .15s, border-color .2s;
-  animation: cardIn .3s ease;
+  transition: transform .15s, border-color .2s; animation: cardIn .3s ease;
 }
 @keyframes cardIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
 .card img { width: 46px; height: 46px; object-fit: cover; border-radius: 8px; display: block; background: #2a2f55; }
@@ -243,9 +185,8 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 .card .value { color: #f1c40f; font-size: 11px; font-weight: 700; }
 .card .actions { display: flex; gap: 3px; margin-top: 4px; width: 100%; }
 .card .actions button {
-  flex: 1; padding: 6px 2px; border: none; border-radius: 6px;
-  font-size: 10px; font-weight: 600; cursor: pointer; color: #fff;
-  transition: transform .1s;
+  flex: 1; padding: 6px 2px; border: none; border-radius: 6px; font-size: 10px;
+  font-weight: 600; cursor: pointer; color: #fff; transition: transform .1s; touch-action: manipulation;
 }
 .card .actions button:active { transform: scale(.94); }
 .card .actions .sell { background: #c92a3e; }
@@ -255,75 +196,49 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 
 .hint { font-size: 12px; opacity: .5; text-align: center; padding: 30px 20px; line-height: 1.6; }
 
-/* ===== TOAST ===== */
 .toast {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
   background: linear-gradient(135deg, #f1c40f, #e67e22); color: #1a1e3a;
   padding: 14px 22px; border-radius: 12px; font-weight: 700;
-  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
-  pointer-events: none; z-index: 1000; max-width: 90vw; text-align: center;
-  font-size: 14px; box-shadow: 0 8px 30px rgba(241, 196, 15, .5);
-  opacity: 0;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+  pointer-events: none; z-index: 9999; max-width: 90vw; text-align: center;
+  font-size: 14px; box-shadow: 0 8px 30px rgba(241,196,15,.5); opacity: 0;
 }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-/* ===== ЭФФЕКТЫ ===== */
 .confetti {
-  position: fixed; width: 10px; height: 10px; pointer-events: none; z-index: 9999;
-  border-radius: 2px;
-  animation: confettiFly 1.4s ease-out forwards;
+  position: fixed; width: 10px; height: 10px; pointer-events: none; z-index: 9998;
+  border-radius: 2px; animation: confettiFly 1.4s ease-out forwards;
 }
 @keyframes confettiFly {
-  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
   100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.3); opacity: 0; }
 }
 
 .shake { animation: shakeAnim .5s ease; }
 @keyframes shakeAnim {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-8px, -4px) rotate(-1deg); }
-  20% { transform: translate(8px, 4px) rotate(1deg); }
-  30% { transform: translate(-6px, 6px) rotate(-1deg); }
-  40% { transform: translate(6px, -6px) rotate(1deg); }
-  50% { transform: translate(-4px, 4px); }
-  60% { transform: translate(4px, -4px); }
-  70% { transform: translate(-2px, 2px); }
-  80% { transform: translate(2px, -2px); }
-  90% { transform: translate(-1px, 1px); }
+  0%,100%{transform:translate(0,0)} 10%{transform:translate(-8px,-4px) rotate(-1deg)}
+  20%{transform:translate(8px,4px) rotate(1deg)} 30%{transform:translate(-6px,6px) rotate(-1deg)}
+  40%{transform:translate(6px,-6px) rotate(1deg)} 50%{transform:translate(-4px,4px)}
+  60%{transform:translate(4px,-4px)} 70%{transform:translate(-2px,2px)}
+  80%{transform:translate(2px,-2px)} 90%{transform:translate(-1px,1px)}
 }
 
-.red-flash { animation: redFlash .5s ease; }
-@keyframes redFlash {
-  0%, 100% { background-color: transparent; }
-  50% { background-color: rgba(255, 71, 87, .15); }
-}
-
-/* ===== АДМИНКА ===== */
 .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9);
-         z-index: 1000; padding: 10px; overflow-y: auto; backdrop-filter: blur(6px); }
+         z-index: 10000; padding: 10px; overflow-y: auto; backdrop-filter: blur(6px); }
 .modal.open { display: block; animation: fadeIn .25s ease; }
-.modal-content { background: #14183a; border-radius: 16px; max-width: 900px;
-                 margin: 0 auto; padding: 16px; border: 1px solid rgba(255,255,255,.08); }
+.modal-content { background: #14183a; border-radius: 16px; max-width: 900px; margin: 0 auto; padding: 16px; border: 1px solid rgba(255,255,255,.08); }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .modal-header h2 { font-size: 16px; }
-.close-btn { background: #ff4757; border: none; color: #fff; width: 32px; height: 32px;
-             border-radius: 50%; cursor: pointer; font-size: 16px; }
+.close-btn { background: #ff4757; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
 .admin-list { max-height: 55vh; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; }
-.admin-row {
-  display: grid; grid-template-columns: 36px 1fr 70px 44px 1fr 28px; gap: 4px;
-  align-items: center; margin-bottom: 4px; padding: 6px;
-  background: #0b0e28; border-radius: 8px; font-size: 12px;
-}
+.admin-row { display: grid; grid-template-columns: 36px 1fr 70px 44px 1fr 28px; gap: 4px; align-items: center; margin-bottom: 4px; padding: 6px; background: #0b0e28; border-radius: 8px; font-size: 12px; }
 .admin-row .preview { font-size: 20px; text-align: center; }
-.admin-row img.preview { width: 32px; height: 32px; object-fit: cover; border-radius: 5px;
-                         display: block; margin: 0 auto; }
-.admin-row input { padding: 6px; border: 1px solid #2a2f55; border-radius: 6px;
-                   background: #14183a; color: #fff; width: 100%; font-size: 12px; }
-.admin-row .del { background: #ff4757; border: none; color: #fff; width: 24px; height: 24px;
-                  border-radius: 5px; cursor: pointer; font-size: 12px; }
+.admin-row img.preview { width: 32px; height: 32px; object-fit: cover; border-radius: 5px; display: block; margin: 0 auto; }
+.admin-row input { padding: 6px; border: 1px solid #2a2f55; border-radius: 6px; background: #14183a; color: #fff; width: 100%; font-size: 12px; }
+.admin-row .del { background: #ff4757; border: none; color: #fff; width: 24px; height: 24px; border-radius: 5px; cursor: pointer; font-size: 12px; }
 .admin-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-.admin-actions button { padding: 10px 16px; border: none; border-radius: 8px;
-                        background: #2a2f55; color: #fff; cursor: pointer; font-size: 13px; }
+.admin-actions button { padding: 10px 16px; border: none; border-radius: 8px; background: #2a2f55; color: #fff; cursor: pointer; font-size: 13px; }
 .admin-actions .primary { background: #218838; }
 .admin-actions .danger { background: #c92a3e; }
 .hint-text { font-size: 11px; opacity: .55; margin-top: 10px; line-height: 1.5; }
@@ -333,7 +248,10 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 
 <header>
   <h1>🎰 МЕМ-АПГРЕЙДЕР</h1>
-  <button class="admin-btn" id="adminBtn">⚙️</button>
+  <div style="display:flex;gap:6px">
+    <button class="hbtn" id="resetBtn" title="Сброс">🔄</button>
+    <button class="hbtn" id="adminBtn">⚙️</button>
+  </div>
 </header>
 
 <div class="balance-row">
@@ -347,7 +265,6 @@ button.big:active:not(:disabled) { transform: scale(.97); }
   <button class="tab" data-tab="shop">🛒 Магазин</button>
 </div>
 
-<!-- ===== ИГРА ===== -->
 <div class="tab-content active" id="tab-play">
   <div class="slots-row">
     <div class="slot" id="sourceSlot">
@@ -385,19 +302,16 @@ button.big:active:not(:disabled) { transform: scale(.97); }
   </div>
 </div>
 
-<!-- ===== ИНВЕНТАРЬ ===== -->
 <div class="tab-content" id="tab-inv">
   <div class="grid" id="inventoryGrid"></div>
 </div>
 
-<!-- ===== МАГАЗИН ===== -->
 <div class="tab-content" id="tab-shop">
   <div class="grid" id="shopGrid"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<!-- ===== АДМИН ===== -->
 <div class="modal" id="adminModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -408,7 +322,7 @@ button.big:active:not(:disabled) { transform: scale(.97); }
     <div class="admin-actions">
       <button id="addSkinBtn">+ Скин</button>
       <button class="primary" id="saveAllBtn">💾 Сохранить</button>
-      <button class="danger" id="resetSkinsBtn">🔄 По умолчанию</button>
+      <button class="danger" id="resetSkinsBtn">🔄 Скины</button>
       <button class="danger" id="resetGameBtn">🎲 Сброс игры</button>
     </div>
     <div class="hint-text">💡 Название, цена, эмодзи, URL картинки. Пароль: <b>admin123</b></div>
@@ -416,40 +330,37 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 </div>
 
 <script>
-// ===== ДЕФОЛТНЫЕ СКИНЫ =====
 const DEFAULT_SKINS = [
-  { id: 1,  name: "Pepe",       emoji: "🐸", value: 50,    color: "#8a8a8a" },
-  { id: 2,  name: "Doge",       emoji: "🐶", value: 70,    color: "#8a8a8a" },
-  { id: 3,  name: "Кот",        emoji: "😹", value: 100,   color: "#8a8a8a" },
-  { id: 4,  name: "Утка",       emoji: "🦆", value: 150,   color: "#8a8a8a" },
-  { id: 5,  name: "Кролик",     emoji: "🐰", value: 220,   color: "#8a8a8a" },
-  { id: 6,  name: "Панда",      emoji: "🐼", value: 320,   color: "#4a90e2" },
-  { id: 7,  name: "Лиса",       emoji: "🦊", value: 450,   color: "#4a90e2" },
-  { id: 8,  name: "Лев",        emoji: "🦁", value: 650,   color: "#4a90e2" },
-  { id: 9,  name: "Тигр",       emoji: "🐯", value: 900,   color: "#4a90e2" },
-  { id: 10, name: "Волк",       emoji: "🐺", value: 1200,  color: "#4a90e2" },
-  { id: 11, name: "Сова",       emoji: "🦉", value: 1600,  color: "#9b59b6" },
-  { id: 12, name: "Орёл",       emoji: "🦅", value: 2100,  color: "#9b59b6" },
-  { id: 13, name: "Дракон",     emoji: "🐉", value: 2800,  color: "#9b59b6" },
-  { id: 14, name: "Единорог",   emoji: "🦄", value: 3600,  color: "#9b59b6" },
-  { id: 15, name: "Пришелец",   emoji: "👽", value: 4500,  color: "#9b59b6" },
-  { id: 16, name: "Робот",      emoji: "🤖", value: 5800,  color: "#f1c40f" },
-  { id: 17, name: "Монстр",     emoji: "👾", value: 7300,  color: "#f1c40f" },
-  { id: 18, name: "Череп",      emoji: "💀", value: 9000,  color: "#f1c40f" },
-  { id: 19, name: "Призрак",    emoji: "👻", value: 11000, color: "#f1c40f" },
-  { id: 20, name: "Король",     emoji: "👑", value: 15000, color: "#ff4757" },
-  { id: 21, name: "Алмаз",      emoji: "💎", value: 20000, color: "#ff4757" },
-  { id: 22, name: "Радуга",     emoji: "🌈", value: 30000, color: "#ff4757" },
+  { id: 1,  name: "Pepe",     emoji: "🐸", value: 50,    color: "#8a8a8a" },
+  { id: 2,  name: "Doge",     emoji: "🐶", value: 70,    color: "#8a8a8a" },
+  { id: 3,  name: "Кот",      emoji: "😹", value: 100,   color: "#8a8a8a" },
+  { id: 4,  name: "Утка",     emoji: "🦆", value: 150,   color: "#8a8a8a" },
+  { id: 5,  name: "Кролик",   emoji: "🐰", value: 220,   color: "#8a8a8a" },
+  { id: 6,  name: "Панда",    emoji: "🐼", value: 320,   color: "#4a90e2" },
+  { id: 7,  name: "Лиса",     emoji: "🦊", value: 450,   color: "#4a90e2" },
+  { id: 8,  name: "Лев",      emoji: "🦁", value: 650,   color: "#4a90e2" },
+  { id: 9,  name: "Тигр",     emoji: "🐯", value: 900,   color: "#4a90e2" },
+  { id: 10, name: "Волк",     emoji: "🐺", value: 1200,  color: "#4a90e2" },
+  { id: 11, name: "Сова",     emoji: "🦉", value: 1600,  color: "#9b59b6" },
+  { id: 12, name: "Орёл",     emoji: "🦅", value: 2100,  color: "#9b59b6" },
+  { id: 13, name: "Дракон",   emoji: "🐉", value: 2800,  color: "#9b59b6" },
+  { id: 14, name: "Единорог", emoji: "🦄", value: 3600,  color: "#9b59b6" },
+  { id: 15, name: "Пришелец", emoji: "👽", value: 4500,  color: "#9b59b6" },
+  { id: 16, name: "Робот",    emoji: "🤖", value: 5800,  color: "#f1c40f" },
+  { id: 17, name: "Монстр",   emoji: "👾", value: 7300,  color: "#f1c40f" },
+  { id: 18, name: "Череп",    emoji: "💀", value: 9000,  color: "#f1c40f" },
+  { id: 19, name: "Призрак",  emoji: "👻", value: 11000, color: "#f1c40f" },
+  { id: 20, name: "Король",   emoji: "👑", value: 15000, color: "#ff4757" },
+  { id: 21, name: "Алмаз",    emoji: "💎", value: 20000, color: "#ff4757" },
+  { id: 22, name: "Радуга",   emoji: "🌈", value: 30000, color: "#ff4757" },
 ];
-
 const START_BALANCE = 1000;
 const START_INVENTORY = 5;
 const ADMIN_PASSWORD = "admin123";
-const LS_SKINS = "meme_upg_skins_v4";
-const LS_STATE = "meme_upg_state_v4";
+const LS_SKINS = "meme_upg_skins_v5";
+const LS_STATE = "meme_upg_state_v5";
 const CHANCE_PRESETS = [5, 10, 25, 50, 75, 90];
 
-// ===== СОСТОЯНИЕ =====
 let skins = [];
 let balance = 0;
 let inventory = [];
@@ -460,7 +371,6 @@ let upgrading = false;
 let wheelRotation = 0;
 const imageCache = {};
 
-// ===== DOM =====
 const canvas = document.getElementById("wheel");
 const ctx = canvas.getContext("2d");
 const balanceEl = document.getElementById("balance");
@@ -478,24 +388,37 @@ const inventoryGrid = document.getElementById("inventoryGrid");
 const shopGrid = document.getElementById("shopGrid");
 const toastEl = document.getElementById("toast");
 
-// ===== ХРАНЕНИЕ =====
 function loadAll() {
+  // Загрузка скинов
   try {
     const s = JSON.parse(localStorage.getItem(LS_SKINS));
     if (Array.isArray(s) && s.length) skins = s;
     else skins = JSON.parse(JSON.stringify(DEFAULT_SKINS));
   } catch { skins = JSON.parse(JSON.stringify(DEFAULT_SKINS)); }
+  if (!Array.isArray(skins) || !skins.length) skins = JSON.parse(JSON.stringify(DEFAULT_SKINS));
 
-  try {
-    const st = JSON.parse(localStorage.getItem(LS_STATE));
-    if (st && Array.isArray(st.inventory)) {
-      balance = st.balance ?? START_BALANCE;
-      inventory = st.inventory;
-    } else startNewGame();
-  } catch { startNewGame(); }
+  // Загрузка состояния
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(LS_STATE)); } catch {}
+
+  // Проверка валидности: баланс > 0 ИЛИ инвентарь не пуст
+  const valid = st
+    && typeof st.balance === "number"
+    && Array.isArray(st.inventory)
+    && (st.balance > 0 || st.inventory.length > 0);
+
+  if (valid) {
+    balance = st.balance;
+    inventory = st.inventory.filter(id => skins.some(s => s.id === id));
+    // если после фильтра инвентарь пуст, а баланс 0 — сброс
+    if (inventory.length === 0 && balance <= 0) startNewGame();
+  } else {
+    startNewGame();
+  }
 }
-function saveSkins() { localStorage.setItem(LS_SKINS, JSON.stringify(skins)); }
-function saveState() { localStorage.setItem(LS_STATE, JSON.stringify({ balance, inventory })); }
+
+function saveSkins() { try { localStorage.setItem(LS_SKINS, JSON.stringify(skins)); } catch {} }
+function saveState() { try { localStorage.setItem(LS_STATE, JSON.stringify({ balance, inventory })); } catch {} }
 
 function startNewGame() {
   balance = START_BALANCE;
@@ -505,9 +428,9 @@ function startNewGame() {
   for (let i = 0; i < Math.min(START_INVENTORY, shuffled.length); i++) inventory.push(shuffled[i].id);
   saveState();
 }
+
 function getSkin(id) { return skins.find(s => s.id === id); }
 
-// ===== КАРТИНКИ =====
 function preloadImages() {
   skins.forEach(s => {
     if (s.img && !imageCache[s.img]) {
@@ -521,19 +444,15 @@ function preloadImages() {
   });
 }
 
-// ===== КОЛЕСО =====
 function drawWheel() {
   const size = canvas.width;
   const cx = size / 2, cy = size / 2, r = size / 2 - 10;
   ctx.clearRect(0, 0, size, size);
-
   const src = selectedSourceIndex !== null ? getSkin(inventory[selectedSourceIndex]) : null;
   const p = (src && currentTarget) ? Math.min(1, src.value / currentTarget.value) : 0.5;
-
   const startAngle = -Math.PI / 2;
   const winEnd = startAngle + Math.PI * 2 * p;
 
-  // Красная база
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   const loseGrad = ctx.createRadialGradient(cx, cy, r * 0.3, cx, cy, r);
@@ -542,7 +461,6 @@ function drawWheel() {
   ctx.fillStyle = loseGrad;
   ctx.fill();
 
-  // Зелёная (победа)
   if (p > 0.001) {
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -554,7 +472,6 @@ function drawWheel() {
     ctx.fillStyle = winGrad;
     ctx.fill();
 
-    // Блик
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -570,14 +487,12 @@ function drawWheel() {
     ctx.restore();
   }
 
-  // Внешнее свечение
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.strokeStyle = "#f1c40f";
   ctx.lineWidth = 5;
   ctx.stroke();
 
-  // Тики по краю
   for (let i = 0; i < 60; i++) {
     const a = (i / 60) * Math.PI * 2;
     const r1 = r - 3, r2 = r - (i % 5 === 0 ? 12 : 6);
@@ -589,7 +504,6 @@ function drawWheel() {
     ctx.stroke();
   }
 
-  // Разделитель
   if (p > 0.001 && p < 0.999) {
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -599,23 +513,15 @@ function drawWheel() {
     ctx.stroke();
   }
 
-  // Иконка ставки в зелёной зоне
   if (src && p > 0.02) {
     const mid = startAngle + Math.PI * p;
-    const ix = cx + Math.cos(mid) * r * 0.62;
-    const iy = cy + Math.sin(mid) * r * 0.62;
-    drawIcon(src, ix, iy, Math.min(50, r * 0.22));
+    drawIcon(src, cx + Math.cos(mid) * r * 0.62, cy + Math.sin(mid) * r * 0.62, Math.min(50, r * 0.22));
   }
-
-  // Иконка цели в красной зоне
   if (currentTarget && p < 0.98) {
     const redMid = winEnd + (startAngle + Math.PI * 2 - winEnd) / 2;
-    const ix = cx + Math.cos(redMid) * r * 0.62;
-    const iy = cy + Math.sin(redMid) * r * 0.62;
-    drawIcon(currentTarget, ix, iy, Math.min(50, r * 0.22));
+    drawIcon(currentTarget, cx + Math.cos(redMid) * r * 0.62, cy + Math.sin(redMid) * r * 0.62, Math.min(50, r * 0.22));
   }
 
-  // Метки
   ctx.save();
   ctx.font = "900 13px system-ui";
   ctx.textAlign = "center";
@@ -624,30 +530,24 @@ function drawWheel() {
   ctx.shadowBlur = 6;
   if (p > 0.12) {
     const mid = startAngle + Math.PI * p;
-    const lx = cx + Math.cos(mid) * r * 0.85;
-    const ly = cy + Math.sin(mid) * r * 0.85;
     ctx.fillStyle = "#fff";
-    ctx.fillText("ПОБЕДА", lx, ly);
+    ctx.fillText("ПОБЕДА", cx + Math.cos(mid) * r * 0.85, cy + Math.sin(mid) * r * 0.85);
   }
   if (p < 0.88) {
     const redMid = winEnd + (startAngle + Math.PI * 2 - winEnd) / 2;
-    const lx = cx + Math.cos(redMid) * r * 0.85;
-    const ly = cy + Math.sin(redMid) * r * 0.85;
     ctx.fillStyle = "rgba(255,255,255,.9)";
-    ctx.fillText("ПРОИГРЫШ", lx, ly);
+    ctx.fillText("ПРОИГРЫШ", cx + Math.cos(redMid) * r * 0.85, cy + Math.sin(redMid) * r * 0.85);
   }
   ctx.restore();
 }
 
 function drawIcon(skin, x, y, size) {
-  // Круг под иконку
   ctx.save();
   ctx.beginPath();
   ctx.arc(x, y, size / 2 + 3, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(0,0,0,.5)";
   ctx.fill();
   ctx.restore();
-
   const img = skin.img ? imageCache[skin.img] : null;
   if (img && img.complete && img.naturalWidth > 0 && !img._failed) {
     ctx.save();
@@ -672,7 +572,6 @@ function drawIcon(skin, x, y, size) {
   ctx.stroke();
 }
 
-// ===== ВЫБОР СКИНА =====
 function selectSource(index) {
   if (upgrading) return;
   selectedSourceIndex = index;
@@ -709,12 +608,7 @@ function renderSourceSlot() {
   const skin = getSkin(inventory[selectedSourceIndex]);
   if (!skin) return;
   sourceSlot.classList.add("filled");
-  sourceSlot.innerHTML = `
-    <div class="slot-label">СТАВКА</div>
-    ${skinVisual(skin)}
-    <div class="name" style="color:${skin.color || '#fff'}">${skin.name}</div>
-    <div class="value">${skin.value} 💎</div>
-  `;
+  sourceSlot.innerHTML = `<div class="slot-label">СТАВКА</div>${skinVisual(skin)}<div class="name" style="color:${skin.color||'#fff'}">${skin.name}</div><div class="value">${skin.value} 💎</div>`;
 }
 
 function renderTargetSlot() {
@@ -724,22 +618,16 @@ function renderTargetSlot() {
     return;
   }
   targetSlot.classList.add("filled");
-  targetSlot.innerHTML = `
-    <div class="slot-label">ЦЕЛЬ</div>
-    ${skinVisual(currentTarget)}
-    <div class="name" style="color:${currentTarget.color || '#fff'}">${currentTarget.name}</div>
-    <div class="value">${currentTarget.value} 💎</div>
-  `;
+  targetSlot.innerHTML = `<div class="slot-label">ЦЕЛЬ</div>${skinVisual(currentTarget)}<div class="name" style="color:${currentTarget.color||'#fff'}">${currentTarget.name}</div><div class="value">${currentTarget.value} 💎</div>`;
 }
 
 function skinVisual(skin) {
   if (skin.img) {
-    return `<img src="${skin.img}" alt="" onerror="this.outerHTML='<div class=\\'emoji\\'>${skin.emoji}</div>'">`;
+    return `<img src="${skin.img}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="emoji" style="display:none">${skin.emoji}</div>`;
   }
   return `<div class="emoji">${skin.emoji}</div>`;
 }
 
-// ===== ШАНСЫ =====
 function renderChanceButtons() {
   chanceRow.innerHTML = "";
   CHANCE_PRESETS.forEach(pct => {
@@ -757,7 +645,6 @@ function renderChanceButtons() {
   });
 }
 
-// ===== РАСЧЁТ ЦЕЛИ =====
 function calculateTarget() {
   if (selectedSourceIndex === null) return null;
   const source = getSkin(inventory[selectedSourceIndex]);
@@ -775,22 +662,14 @@ function updateTarget() {
   updateChanceInfo();
   updateUpgradeButton();
   drawWheel();
-  // Анимация процента
   const p = (selectedSourceIndex !== null && currentTarget && getSkin(inventory[selectedSourceIndex]))
-    ? Math.min(100, getSkin(inventory[selectedSourceIndex]).value / currentTarget.value * 100)
-    : 50;
+    ? Math.min(100, getSkin(inventory[selectedSourceIndex]).value / currentTarget.value * 100) : 50;
   animatePct(p);
 }
 
 function updateChanceInfo() {
-  if (selectedSourceIndex === null) {
-    chanceInfo.innerHTML = "Выбери скин из коллекции ниже";
-    return;
-  }
-  if (!currentTarget) {
-    chanceInfo.innerHTML = "Нет подходящей цели";
-    return;
-  }
+  if (selectedSourceIndex === null) { chanceInfo.innerHTML = "Выбери скин из коллекции ниже"; return; }
+  if (!currentTarget) { chanceInfo.innerHTML = "Нет подходящей цели"; return; }
   const source = getSkin(inventory[selectedSourceIndex]);
   const realPct = (source.value / currentTarget.value * 100).toFixed(1);
   const profit = currentTarget.value - source.value;
@@ -801,7 +680,6 @@ function updateUpgradeButton() {
   upgradeBtn.disabled = upgrading || selectedSourceIndex === null || !currentTarget;
 }
 
-// ===== АНИМАЦИЯ ПРОЦЕНТА =====
 function animatePct(target, duration = 350) {
   const start = parseFloat(centerPct.textContent) || 0;
   const startTime = performance.now();
@@ -814,39 +692,26 @@ function animatePct(target, duration = 350) {
   requestAnimationFrame(tick);
 }
 
-// ===== АПГРЕЙД =====
 upgradeBtn.onclick = async () => {
   if (upgrading || selectedSourceIndex === null || !currentTarget) return;
   const source = getSkin(inventory[selectedSourceIndex]);
   if (!source) return;
-
   upgrading = true;
   upgradeBtn.disabled = true;
   resultEl.textContent = "🎲 Крутим...";
   resultEl.className = "result";
-
   const realChance = source.value / currentTarget.value;
   const win = Math.random() < realChance;
   const capturedTarget = currentTarget;
   const p = realChance;
-
-  // Позиция (φ в градусах от верхней точки по часовой), куда должен попасть указатель
   let phiDeg;
-  if (win) {
-    phiDeg = 360 * p * (0.1 + Math.random() * 0.8);
-  } else {
-    phiDeg = 360 * p + (360 - 360 * p) * (0.1 + Math.random() * 0.8);
-  }
-
-  // Хотим: wheelRotation + phiDeg ≡ 0 (mod 360) после вращения
-  // Значит wheelRotation = -phiDeg + 360*k
+  if (win) phiDeg = 360 * p * (0.1 + Math.random() * 0.8);
+  else phiDeg = 360 * p + (360 - 360 * p) * (0.1 + Math.random() * 0.8);
   const turns = 5 + Math.floor(Math.random() * 3);
   const k = Math.ceil((wheelRotation + turns * 360 + phiDeg) / 360);
   wheelRotation = 360 * k - phiDeg;
   canvas.style.transform = `rotate(${wheelRotation}deg)`;
-
   await new Promise(r => setTimeout(r, 4150));
-
   if (win) {
     inventory.splice(selectedSourceIndex, 1);
     inventory.push(capturedTarget.id);
@@ -860,42 +725,33 @@ upgradeBtn.onclick = async () => {
     document.body.classList.add("shake");
     setTimeout(() => document.body.classList.remove("shake"), 500);
   }
-
   saveState();
   selectedSourceIndex = null;
   currentTarget = null;
   upgrading = false;
-
-  // Сброс wheelRotation чтобы не уходило в бесконечность
   wheelRotation = wheelRotation % 360;
   canvas.style.transition = "none";
   canvas.style.transform = `rotate(${wheelRotation}deg)`;
   void canvas.offsetWidth;
   canvas.style.transition = "transform 4s cubic-bezier(.15,.65,.1,1)";
-
   renderAll();
 };
 
-// ===== КОНФЕТТИ =====
 function spawnConfetti() {
   const colors = ["#f1c40f", "#ff4757", "#2ed573", "#4a90e2", "#9b59b6", "#fff"];
   for (let i = 0; i < 70; i++) {
     const p = document.createElement("div");
     p.className = "confetti";
-    const startX = window.innerWidth / 2;
-    const startY = window.innerHeight * 0.4;
-    p.style.left = startX + "px";
-    p.style.top = startY + "px";
+    p.style.left = (window.innerWidth / 2) + "px";
+    p.style.top = (window.innerHeight * 0.4) + "px";
     p.style.background = colors[Math.floor(Math.random() * colors.length)];
     p.style.width = (6 + Math.random() * 8) + "px";
     p.style.height = (6 + Math.random() * 8) + "px";
     p.style.borderRadius = Math.random() < 0.5 ? "50%" : "2px";
     const angle = Math.random() * Math.PI * 2;
     const dist = 150 + Math.random() * 400;
-    const tx = Math.cos(angle) * dist;
-    const ty = Math.sin(angle) * dist - 100;
-    p.style.setProperty("--tx", tx + "px");
-    p.style.setProperty("--ty", ty + "px");
+    p.style.setProperty("--tx", (Math.cos(angle) * dist) + "px");
+    p.style.setProperty("--ty", (Math.sin(angle) * dist - 100) + "px");
     p.style.setProperty("--rot", (Math.random() * 900 - 450) + "deg");
     p.style.animationDelay = (Math.random() * 0.15) + "s";
     document.body.appendChild(p);
@@ -903,7 +759,6 @@ function spawnConfetti() {
   }
 }
 
-// ===== РЯД СКИНОВ ВНИЗУ =====
 function renderOwnedRow() {
   ownedRow.innerHTML = "";
   ownedCount.textContent = inventory.length;
@@ -917,11 +772,7 @@ function renderOwnedRow() {
     const chip = document.createElement("div");
     chip.className = "skin-chip";
     if (selectedSourceIndex === index) chip.classList.add("selected");
-    chip.innerHTML = `
-      ${skinVisual(skin)}
-      <div class="name" style="color:${skin.color || '#fff'}">${skin.name}</div>
-      <div class="value">${skin.value} 💎</div>
-    `;
+    chip.innerHTML = `${skinVisual(skin)}<div class="name" style="color:${skin.color||'#fff'}">${skin.name}</div><div class="value">${skin.value} 💎</div>`;
     chip.onclick = () => {
       if (selectedSourceIndex === index) deselectSource();
       else selectSource(index);
@@ -930,7 +781,6 @@ function renderOwnedRow() {
   });
 }
 
-// ===== ИНВЕНТАРЬ / МАГАЗИН =====
 function renderInventory() {
   invCountEl.textContent = inventory.length;
   inventoryGrid.innerHTML = "";
@@ -944,15 +794,7 @@ function renderInventory() {
     const card = document.createElement("div");
     card.className = "card";
     card.style.borderColor = (skin.color || "#fff") + "44";
-    card.innerHTML = `
-      ${skinVisual(skin)}
-      <div class="name" style="color:${skin.color || '#fff'}">${skin.name}</div>
-      <div class="value">${skin.value} 💎</div>
-      <div class="actions">
-        <button class="select">Ставка</button>
-        <button class="sell">Продать</button>
-      </div>
-    `;
+    card.innerHTML = `${skinVisual(skin)}<div class="name" style="color:${skin.color||'#fff'}">${skin.name}</div><div class="value">${skin.value} 💎</div><div class="actions"><button class="select">Ставка</button><button class="sell">Продать</button></div>`;
     card.querySelector(".select").onclick = () => { selectSource(index); switchTab("play"); };
     card.querySelector(".sell").onclick = () => sellSkin(index);
     inventoryGrid.appendChild(card);
@@ -965,14 +807,7 @@ function renderShop() {
     const card = document.createElement("div");
     card.className = "card";
     card.style.borderColor = (skin.color || "#fff") + "44";
-    card.innerHTML = `
-      ${skinVisual(skin)}
-      <div class="name" style="color:${skin.color || '#fff'}">${skin.name}</div>
-      <div class="value">${skin.value} 💎</div>
-      <div class="actions">
-        <button class="buy" ${balance < skin.value ? "disabled" : ""}>Купить</button>
-      </div>
-    `;
+    card.innerHTML = `${skinVisual(skin)}<div class="name" style="color:${skin.color||'#fff'}">${skin.name}</div><div class="value">${skin.value} 💎</div><div class="actions"><button class="buy" ${balance < skin.value ? "disabled" : ""}>Купить</button></div>`;
     card.querySelector(".buy").onclick = () => buySkin(skin);
     shopGrid.appendChild(card);
   });
@@ -982,9 +817,7 @@ function buySkin(skin) {
   if (balance < skin.value) { showToast("Недостаточно кристаллов"); return; }
   balance -= skin.value;
   inventory.push(skin.id);
-  saveState();
-  renderAll();
-  animateBalance();
+  saveState(); renderAll(); animateBalance();
   showToast(`Куплен ${skin.name}`);
 }
 
@@ -994,28 +827,21 @@ function sellSkin(index) {
   if (!confirm(`Продать ${skin.name} за ${skin.value} 💎?`)) return;
   balance += skin.value;
   inventory.splice(index, 1);
-  if (selectedSourceIndex === index) {
-    selectedSourceIndex = null;
-    currentTarget = null;
-  } else if (selectedSourceIndex !== null && selectedSourceIndex > index) {
-    selectedSourceIndex--;
-  }
-  saveState();
-  renderAll();
-  animateBalance();
+  if (selectedSourceIndex === index) { selectedSourceIndex = null; currentTarget = null; }
+  else if (selectedSourceIndex !== null && selectedSourceIndex > index) selectedSourceIndex--;
+  saveState(); renderAll(); animateBalance();
   showToast(`+${skin.value} 💎`);
 }
 
-// ===== АНИМАЦИЯ БАЛАНСА =====
 function animateBalance() {
   const target = balance;
   const start = parseInt(balanceEl.textContent) || 0;
   if (start === target) return;
   balanceEl.classList.add("bump");
   setTimeout(() => balanceEl.classList.remove("bump"), 400);
-  const startTime = performance.now();
+  const t0 = performance.now();
   function tick(now) {
-    const t = Math.min(1, (now - startTime) / 400);
+    const t = Math.min(1, (now - t0) / 400);
     const eased = 1 - Math.pow(1 - t, 3);
     balanceEl.textContent = Math.round(start + (target - start) * eased);
     if (t < 1) requestAnimationFrame(tick);
@@ -1023,7 +849,6 @@ function animateBalance() {
   requestAnimationFrame(tick);
 }
 
-// ===== РЕНДЕР ВСЕГО =====
 function renderAll() {
   balanceEl.textContent = balance;
   invCountEl.textContent = inventory.length;
@@ -1038,7 +863,6 @@ function renderAll() {
   renderShop();
 }
 
-// ===== ВКЛАДКИ =====
 function switchTab(name) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
   document.querySelectorAll(".tab-content").forEach(t => t.classList.toggle("active", t.id === "tab-" + name));
@@ -1047,7 +871,6 @@ document.querySelectorAll(".tab").forEach(t => {
   t.onclick = () => switchTab(t.dataset.tab);
 });
 
-// ===== TOAST =====
 function showToast(text) {
   toastEl.textContent = text;
   toastEl.classList.add("show");
@@ -1055,7 +878,16 @@ function showToast(text) {
   showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
 }
 
-// ===== АДМИН =====
+// Сброс
+document.getElementById("resetBtn").onclick = () => {
+  if (!confirm("Сбросить игру? Баланс = 1000, инвентарь = 5 стартовых.")) return;
+  startNewGame();
+  selectedSourceIndex = null; currentTarget = null;
+  renderAll();
+  showToast("Игра сброшена. 1000 💎 + 5 скинов");
+};
+
+// Админ
 const adminBtn = document.getElementById("adminBtn");
 const adminModal = document.getElementById("adminModal");
 const closeAdmin = document.getElementById("closeAdmin");
@@ -1075,37 +907,19 @@ function renderAdminList() {
     const row = document.createElement("div");
     row.className = "admin-row";
     const preview = skin.img
-      ? `<img class="preview" src="${skin.img}" alt="" onerror="this.outerHTML='<div class=\\'preview\\'>${skin.emoji}</div>'">`
+      ? `<img class="preview" src="${skin.img}" onerror="this.style.display='none'">`
       : `<div class="preview">${skin.emoji}</div>`;
-    row.innerHTML = `
-      ${preview}
-      <input type="text" value="${escapeAttr(skin.name)}" data-field="name" data-idx="${i}" placeholder="Название">
-      <input type="number" value="${skin.value}" data-field="value" data-idx="${i}" placeholder="Цена" min="1">
-      <input type="text" value="${escapeAttr(skin.emoji)}" data-field="emoji" data-idx="${i}" placeholder="😀" maxlength="4">
-      <input type="text" value="${escapeAttr(skin.img || '')}" data-field="img" data-idx="${i}" placeholder="URL картинки">
-      <button class="del" data-del="${i}">✕</button>
-    `;
+    row.innerHTML = `${preview}<input type="text" value="${escapeAttr(skin.name)}" data-field="name" data-idx="${i}"><input type="number" value="${skin.value}" data-field="value" data-idx="${i}" min="1"><input type="text" value="${escapeAttr(skin.emoji)}" data-field="emoji" data-idx="${i}" maxlength="4"><input type="text" value="${escapeAttr(skin.img||'')}" data-field="img" data-idx="${i}"><button class="del" data-del="${i}">✕</button>`;
     adminListEl.appendChild(row);
   });
   adminListEl.querySelectorAll("input").forEach(inp => {
     inp.oninput = () => {
-      const idx = +inp.dataset.idx;
-      const f = inp.dataset.field;
+      const idx = +inp.dataset.idx; const f = inp.dataset.field;
       if (!skins[idx]) return;
       if (f === "value") skins[idx].value = Math.max(1, parseInt(inp.value) || 1);
       else if (f === "name") skins[idx].name = inp.value || "Мем";
       else if (f === "emoji") skins[idx].emoji = inp.value || "❓";
-      else if (f === "img") {
-        skins[idx].img = inp.value.trim() || undefined;
-        const prev = inp.parentElement.querySelector(".preview");
-        if (prev) {
-          if (skins[idx].img) {
-            prev.outerHTML = `<img class="preview" src="${skins[idx].img}" onerror="this.outerHTML='<div class=\\'preview\\'>${skins[idx].emoji}</div>'">`;
-          } else {
-            prev.outerHTML = `<div class="preview">${skins[idx].emoji}</div>`;
-          }
-        }
-      }
+      else if (f === "img") skins[idx].img = inp.value.trim() || undefined;
     };
   });
   adminListEl.querySelectorAll("[data-del]").forEach(btn => {
@@ -1117,9 +931,7 @@ function renderAdminList() {
       skins.splice(idx, 1);
       inventory = inventory.filter(id => id !== removed);
       if (selectedSourceIndex !== null) { selectedSourceIndex = null; currentTarget = null; }
-      saveState();
-      renderAdminList();
-      renderAll();
+      saveState(); renderAdminList(); renderAll();
     };
   });
 }
@@ -1152,9 +964,8 @@ document.getElementById("resetGameBtn").onclick = () => {
   showToast("Игра сброшена");
 };
 
-// ===== СТАРТ =====
+// СТАРТ
 loadAll();
-if (!skins.length) skins = JSON.parse(JSON.stringify(DEFAULT_SKINS));
 inventory = inventory.filter(id => skins.some(s => s.id === id));
 preloadImages();
 renderAll();
