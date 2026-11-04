@@ -1,15 +1,19 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Мем-Апгрейдер v6</title>
+<title>Мем-Апгрейдер v7</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { background: #0a0c1f; }
 body {
   font-family: -apple-system, system-ui, sans-serif;
-  background: transparent; color: #fff; min-height: 100vh; padding: 10px;
+  color: #fff; min-height: 100vh; padding: 10px;
   display: flex; flex-direction: column; align-items: center;
   position: relative; overflow-x: hidden;
 }
@@ -22,28 +26,27 @@ body::before {
   animation: bgShift 20s ease-in-out infinite alternate;
 }
 @keyframes bgShift {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(-3%, 2%) scale(1.05); }
-  100% { transform: translate(3%, -2%) scale(1); }
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-3%,2%) scale(1.05)}
+  100%{transform:translate(3%,-2%) scale(1)}
 }
 #errorBanner {
   display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
   background: #c92a3e; color: #fff; padding: 10px 14px; font-size: 12px;
   font-family: monospace; line-height: 1.4; word-break: break-word;
-  box-shadow: 0 4px 20px rgba(0,0,0,.5);
 }
 header {
   display: flex; justify-content: space-between; align-items: center;
   width: 100%; max-width: 500px; margin-bottom: 8px; gap: 6px; z-index: 1; position: relative;
 }
-h1 { font-size: 15px; background: linear-gradient(90deg, #f1c40f, #ff4757, #9b59b6);
+h1 { font-size: 14px; background: linear-gradient(90deg, #f1c40f, #ff4757, #9b59b6);
      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
 .hbtn {
   background: rgba(42,47,85,.9); border: 1px solid rgba(255,255,255,.12);
   color: #fff; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 15px;
   touch-action: manipulation; user-select: none;
 }
-.hbtn:active { transform: scale(.92); background: rgba(255,71,87,.8); }
+.hbtn:active { transform: scale(.92); }
 .balance-row { display: flex; gap: 8px; width: 100%; max-width: 500px; justify-content: center; margin-bottom: 8px; flex-wrap: wrap; z-index: 1; position: relative; }
 .badge {
   background: rgba(26,30,58,.9); border: 1px solid rgba(255,255,255,.1);
@@ -51,20 +54,16 @@ h1 { font-size: 15px; background: linear-gradient(90deg, #f1c40f, #ff4757, #9b59
   display: flex; gap: 6px; align-items: center;
 }
 .badge b { color: #f1c40f; font-size: 16px; }
-.bump { animation: bump .4s ease; }
-@keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3);color:#2ed573} }
 .tabs { display: flex; gap: 4px; width: 100%; max-width: 500px; margin-bottom: 10px; padding: 4px;
         background: rgba(15,18,48,.8); border-radius: 12px; z-index: 1; position: relative; }
 .tab {
   flex: 1; padding: 10px 4px; border: none; border-radius: 9px; background: transparent;
   color: rgba(255,255,255,.65); cursor: pointer; font-size: 13px; font-weight: 600;
-  transition: all .2s; touch-action: manipulation; user-select: none;
+  touch-action: manipulation; user-select: none;
 }
-.tab.active { background: linear-gradient(135deg, #ff4757, #c92a3e); color: #fff; box-shadow: 0 4px 15px rgba(255,71,87,.4); }
+.tab.active { background: linear-gradient(135deg, #ff4757, #c92a3e); color: #fff; }
 .tab-content { width: 100%; max-width: 500px; display: none; z-index: 1; position: relative; }
-.tab-content.active { display: block; animation: fadeIn .3s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
+.tab-content.active { display: block; }
 .slots-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
 .slot {
   flex: 1; min-height: 105px; border-radius: 14px;
@@ -72,27 +71,20 @@ h1 { font-size: 15px; background: linear-gradient(90deg, #f1c40f, #ff4757, #9b59
   padding: 8px; position: relative; overflow: hidden;
   background: linear-gradient(145deg, #14183a, #0b0e28);
   border: 2px solid rgba(255,255,255,.08);
-  transition: border-color .3s, box-shadow .3s;
 }
 .slot.filled { border-color: #4a90e2; box-shadow: 0 0 20px rgba(74,144,226,.35); }
 .slot.target.filled { border-color: #ff4757; box-shadow: 0 0 20px rgba(255,71,87,.35); }
 .slot .empty-label { opacity: .35; font-size: 11px; text-align: center; line-height: 1.4; }
-.slot .emoji { font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+.slot .emoji { font-size: 34px; line-height: 1; }
 .slot img { width: 52px; height: 52px; object-fit: cover; border-radius: 10px; display: block; }
 .slot .name { font-size: 11px; margin-top: 4px; text-align: center; line-height: 1.1; font-weight: 600; }
 .slot .value { font-size: 11px; color: #f1c40f; margin-top: 2px; font-weight: 700; }
 .slot .slot-label { position: absolute; top: 4px; left: 6px; font-size: 9px; opacity: .5; letter-spacing: 1px; }
 .arrow { font-size: 22px; opacity: .5; color: #f1c40f; }
-
 .wheel-wrap {
   position: relative; width: min(94vw, 360px); height: min(94vw, 360px);
   margin: 6px auto 14px;
   filter: drop-shadow(0 0 20px rgba(241,196,15,.35));
-  animation: glowPulse 3s ease-in-out infinite;
-}
-@keyframes glowPulse {
-  0%,100% { filter: drop-shadow(0 0 15px rgba(241,196,15,.3)); }
-  50% { filter: drop-shadow(0 0 35px rgba(241,196,15,.6)); }
 }
 canvas { width: 100%; height: 100%; border-radius: 50%; transition: transform 4s cubic-bezier(.15,.65,.1,1); background: #1a1e3a; }
 .pointer {
@@ -112,7 +104,6 @@ canvas { width: 100%; height: 100%; border-radius: 50%; transition: transform 4s
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
 }
 .center-label .sub { font-size: 10px; opacity: .7; letter-spacing: 2px; margin-top: 2px; }
-
 .chance-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; width: 100%; }
 .chance-btn {
   flex: 1; min-width: 52px; padding: 10px 2px; border: none; border-radius: 10px;
@@ -120,10 +111,9 @@ canvas { width: 100%; height: 100%; border-radius: 50%; transition: transform 4s
   font-size: 13px; font-weight: 700; touch-action: manipulation;
   border: 1px solid rgba(255,255,255,.06);
 }
-.chance-btn.active { background: linear-gradient(135deg, #f1c40f, #e67e22); color: #1a1e3a; box-shadow: 0 4px 15px rgba(241,196,15,.5); }
+.chance-btn.active { background: linear-gradient(135deg, #f1c40f, #e67e22); color: #1a1e3a; }
 .chance-btn:active { transform: scale(.94); }
 .chance-info { text-align: center; font-size: 12px; opacity: .85; margin-bottom: 10px; min-height: 16px; }
-
 button.big {
   width: 100%; padding: 16px; border: none; border-radius: 14px;
   background: linear-gradient(135deg, #ff4757, #c92a3e);
@@ -134,19 +124,12 @@ button.big {
 }
 button.big:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
 button.big:active:not(:disabled) { transform: scale(.97); }
-
 .result { margin-top: 10px; text-align: center; min-height: 34px; font-size: 15px; font-weight: 700; line-height: 1.3; }
 .result.win { color: #2ed573; }
 .result.lose { color: #ff4757; }
-
 .owned-wrap { margin-top: 14px; padding: 10px; background: rgba(15,18,48,.7); border-radius: 14px; border: 1px solid rgba(255,255,255,.05); }
 .owned-title { font-size: 12px; opacity: .7; margin-bottom: 8px; font-weight: 600; display: flex; justify-content: space-between; }
-.owned-row {
-  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;
-  scrollbar-width: thin;
-}
-.owned-row::-webkit-scrollbar { height: 4px; }
-.owned-row::-webkit-scrollbar-thumb { background: rgba(241,196,15,.4); border-radius: 2px; }
+.owned-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
 .skin-chip {
   flex: 0 0 82px; padding: 8px 4px; border-radius: 10px; cursor: pointer;
   background: linear-gradient(145deg, #14183a, #0b0e28);
@@ -157,10 +140,9 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 .skin-chip.selected { border-color: #f1c40f; box-shadow: 0 0 0 2px rgba(241,196,15,.6), 0 0 20px rgba(241,196,15,.5); }
 .skin-chip .emoji { font-size: 26px; line-height: 1; }
 .skin-chip img { width: 40px; height: 40px; object-fit: cover; border-radius: 7px; display: block; margin: 0 auto; }
-.skin-chip .name { font-size: 10px; margin-top: 3px; font-weight: 600; line-height: 1.1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.skin-chip .value { font-size: 10px; color: #f1c40f; font-weight: 700; margin-top: 1px; }
+.skin-chip .name { font-size: 10px; margin-top: 3px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.skin-chip .value { font-size: 10px; color: #f1c40f; font-weight: 700; }
 .owned-empty { text-align: center; padding: 20px; opacity: .5; font-size: 13px; }
-
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
 .card {
   background: linear-gradient(145deg, #14183a, #0b0e28); border-radius: 12px; padding: 8px;
@@ -180,9 +162,7 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 .card .actions .buy { background: #218838; }
 .card .actions .select { background: #2563a8; }
 .card .actions button:disabled { opacity: .4; }
-
 .hint { font-size: 12px; opacity: .5; text-align: center; padding: 30px 20px; line-height: 1.6; }
-
 .toast {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
   background: linear-gradient(135deg, #f1c40f, #e67e22); color: #1a1e3a;
@@ -192,20 +172,24 @@ button.big:active:not(:disabled) { transform: scale(.97); }
   font-size: 14px; box-shadow: 0 8px 30px rgba(241,196,15,.5); opacity: 0;
 }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
 .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.9);
          z-index: 10000; padding: 10px; overflow-y: auto; }
 .modal.open { display: block; }
 .modal-content { background: #14183a; border-radius: 16px; max-width: 900px; margin: 0 auto; padding: 16px; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
 .modal-header h2 { font-size: 16px; }
+.modal-header .count { font-size: 12px; opacity: .7; }
 .close-btn { background: #ff4757; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
 .admin-list { max-height: 55vh; overflow-y: auto; padding-right: 4px; margin-bottom: 12px; }
-.admin-row { display: grid; grid-template-columns: 36px 1fr 70px 44px 1fr 28px; gap: 4px; align-items: center; margin-bottom: 4px; padding: 6px; background: #0b0e28; border-radius: 8px; font-size: 12px; }
+.admin-row {
+  display: grid; grid-template-columns: 36px 1fr 70px 44px 1fr 32px 28px; gap: 4px;
+  align-items: center; margin-bottom: 4px; padding: 6px; background: #0b0e28; border-radius: 8px; font-size: 12px;
+}
 .admin-row .preview { font-size: 20px; text-align: center; }
 .admin-row img.preview { width: 32px; height: 32px; object-fit: cover; border-radius: 5px; display: block; margin: 0 auto; }
 .admin-row input { padding: 6px; border: 1px solid #2a2f55; border-radius: 6px; background: #14183a; color: #fff; width: 100%; font-size: 12px; }
 .admin-row .del { background: #ff4757; border: none; color: #fff; width: 24px; height: 24px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+.admin-row .photoBtn { background: #2563a8; border: none; color: #fff; width: 28px; height: 28px; border-radius: 5px; cursor: pointer; font-size: 14px; }
 .admin-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .admin-actions button { padding: 10px 16px; border: none; border-radius: 8px; background: #2a2f55; color: #fff; cursor: pointer; font-size: 13px; }
 .admin-actions .primary { background: #218838; }
@@ -217,17 +201,11 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 
 <div id="errorBanner"></div>
 
-<noscript>
-  <div style="background:#c92a3e;padding:20px;color:#fff;font-size:14px;text-align:center;width:100%">
-    ⚠️ JavaScript отключён в браузере! Включи его в настройках Safari.
-  </div>
-</noscript>
-
 <header>
-  <h1>🎰 МЕМ-АПГРЕЙДЕР v6</h1>
+  <h1>🎰 МЕМ-АПГРЕЙДЕР v7</h1>
   <div style="display:flex;gap:6px">
-    <button class="hbtn" id="resetBtn" title="Сброс">🔄</button>
-    <button class="hbtn" id="adminBtn" title="Админ">⚙️</button>
+    <button class="hbtn" id="resetBtn">🔄</button>
+    <button class="hbtn" id="adminBtn">⚙️</button>
   </div>
 </header>
 
@@ -292,64 +270,77 @@ button.big:active:not(:disabled) { transform: scale(.97); }
 <div class="modal" id="adminModal">
   <div class="modal-content">
     <div class="modal-header">
-      <h2>⚙️ Скины</h2>
+      <h2>⚙️ Скины <span class="count" id="skinCount">0 / 100</span></h2>
       <button class="close-btn" id="closeAdmin">✕</button>
     </div>
     <div class="admin-list" id="adminList"></div>
     <div class="admin-actions">
-      <button id="addSkinBtn">+ Скин</button>
+      <button id="addSkinBtn">+ Добавить скин</button>
       <button class="primary" id="saveAllBtn">💾 Сохранить</button>
       <button class="danger" id="resetSkinsBtn">🔄 Скины</button>
       <button class="danger" id="resetGameBtn">🎲 Сброс игры</button>
     </div>
-    <div class="hint-text">💡 Пароль: <b>admin123</b></div>
+    <div class="hint-text">💡 Пароль: <b>admin123</b> · 📷 — загрузить фото с iPad · Максимум 100 скинов</div>
   </div>
 </div>
 
 <script>
-// ===== Показываем ошибки на экране =====
-window.onerror = function(msg, url, line, col, err) {
+window.onerror = function(msg, url, line, col) {
   var b = document.getElementById('errorBanner');
-  if (b) {
-    b.style.display = 'block';
-    b.textContent = '⚠️ ' + msg + ' — строка ' + line + ', символ ' + col;
-  }
+  if (b) { b.style.display = 'block'; b.textContent = '⚠️ ' + msg + ' — строка ' + line; }
 };
 
-// ===== Всё в одной функции с try/catch =====
 (function() {
 try {
 
+// ===== 40 ДЕФОЛТНЫХ СКИНОВ =====
 var DEFAULT_SKINS = [
-  { id: 1,  name: "Pepe",     emoji: "🐸", value: 50,    color: "#8a8a8a" },
-  { id: 2,  name: "Doge",     emoji: "🐶", value: 70,    color: "#8a8a8a" },
-  { id: 3,  name: "Кот",      emoji: "😹", value: 100,   color: "#8a8a8a" },
-  { id: 4,  name: "Утка",     emoji: "🦆", value: 150,   color: "#8a8a8a" },
-  { id: 5,  name: "Кролик",   emoji: "🐰", value: 220,   color: "#8a8a8a" },
-  { id: 6,  name: "Панда",    emoji: "🐼", value: 320,   color: "#4a90e2" },
-  { id: 7,  name: "Лиса",     emoji: "🦊", value: 450,   color: "#4a90e2" },
-  { id: 8,  name: "Лев",      emoji: "🦁", value: 650,   color: "#4a90e2" },
-  { id: 9,  name: "Тигр",     emoji: "🐯", value: 900,   color: "#4a90e2" },
-  { id: 10, name: "Волк",     emoji: "🐺", value: 1200,  color: "#4a90e2" },
-  { id: 11, name: "Сова",     emoji: "🦉", value: 1600,  color: "#9b59b6" },
-  { id: 12, name: "Орёл",     emoji: "🦅", value: 2100,  color: "#9b59b6" },
-  { id: 13, name: "Дракон",   emoji: "🐉", value: 2800,  color: "#9b59b6" },
-  { id: 14, name: "Единорог", emoji: "🦄", value: 3600,  color: "#9b59b6" },
-  { id: 15, name: "Пришелец", emoji: "👽", value: 4500,  color: "#9b59b6" },
-  { id: 16, name: "Робот",    emoji: "🤖", value: 5800,  color: "#f1c40f" },
-  { id: 17, name: "Монстр",   emoji: "👾", value: 7300,  color: "#f1c40f" },
-  { id: 18, name: "Череп",    emoji: "💀", value: 9000,  color: "#f1c40f" },
-  { id: 19, name: "Призрак",  emoji: "👻", value: 11000, color: "#f1c40f" },
-  { id: 20, name: "Король",   emoji: "👑", value: 15000, color: "#ff4757" },
-  { id: 21, name: "Алмаз",    emoji: "💎", value: 20000, color: "#ff4757" },
-  { id: 22, name: "Радуга",   emoji: "🌈", value: 30000, color: "#ff4757" }
+  { id: 1,  name: "Pepe",       emoji: "🐸", value: 50,    color: "#8a8a8a" },
+  { id: 2,  name: "Doge",       emoji: "🐶", value: 70,    color: "#8a8a8a" },
+  { id: 3,  name: "Кот",        emoji: "😹", value: 100,   color: "#8a8a8a" },
+  { id: 4,  name: "Утка",       emoji: "🦆", value: 130,   color: "#8a8a8a" },
+  { id: 5,  name: "Кролик",     emoji: "🐰", value: 170,   color: "#8a8a8a" },
+  { id: 6,  name: "Черепаха",   emoji: "🐢", value: 210,   color: "#8a8a8a" },
+  { id: 7,  name: "Панда",      emoji: "🐼", value: 260,   color: "#8a8a8a" },
+  { id: 8,  name: "Хомяк",      emoji: "🐹", value: 310,   color: "#8a8a8a" },
+  { id: 9,  name: "Пингвин",    emoji: "🐧", value: 380,   color: "#4a90e2" },
+  { id: 10, name: "Лиса",       emoji: "🦊", value: 450,   color: "#4a90e2" },
+  { id: 11, name: "Коала",      emoji: "🐨", value: 540,   color: "#4a90e2" },
+  { id: 12, name: "Лев",        emoji: "🦁", value: 650,   color: "#4a90e2" },
+  { id: 13, name: "Тигр",       emoji: "🐯", value: 780,   color: "#4a90e2" },
+  { id: 14, name: "Волк",       emoji: "🐺", value: 920,   color: "#4a90e2" },
+  { id: 15, name: "Медведь",    emoji: "🐻", value: 1100,  color: "#4a90e2" },
+  { id: 16, name: "Сова",       emoji: "🦉", value: 1300,  color: "#9b59b6" },
+  { id: 17, name: "Орёл",       emoji: "🦅", value: 1550,  color: "#9b59b6" },
+  { id: 18, name: "Акула",      emoji: "🦈", value: 1800,  color: "#9b59b6" },
+  { id: 19, name: "Дракон",     emoji: "🐉", value: 2100,  color: "#9b59b6" },
+  { id: 20, name: "Единорог",   emoji: "🦄", value: 2500,  color: "#9b59b6" },
+  { id: 21, name: "Пришелец",   emoji: "👽", value: 3000,  color: "#9b59b6" },
+  { id: 22, name: "Робот",      emoji: "🤖", value: 3600,  color: "#9b59b6" },
+  { id: 23, name: "Монстр",     emoji: "👾", value: 4300,  color: "#9b59b6" },
+  { id: 24, name: "Тыква",      emoji: "🎃", value: 5100,  color: "#9b59b6" },
+  { id: 25, name: "Череп",      emoji: "💀", value: 6000,  color: "#f1c40f" },
+  { id: 26, name: "Призрак",    emoji: "👻", value: 7200,  color: "#f1c40f" },
+  { id: 27, name: "Зомби",      emoji: "🧟", value: 8600,  color: "#f1c40f" },
+  { id: 28, name: "Герой",      emoji: "🦸", value: 10000, color: "#f1c40f" },
+  { id: 29, name: "Маг",        emoji: "🧙", value: 12000, color: "#f1c40f" },
+  { id: 30, name: "Вампир",     emoji: "🧛", value: 14000, color: "#f1c40f" },
+  { id: 31, name: "Джин",       emoji: "🧞", value: 16000, color: "#f1c40f" },
+  { id: 32, name: "Король",     emoji: "👑", value: 19000, color: "#ff4757" },
+  { id: 33, name: "Алмаз",      emoji: "💎", value: 22000, color: "#ff4757" },
+  { id: 34, name: "Кубок",      emoji: "🏆", value: 26000, color: "#ff4757" },
+  { id: 35, name: "Звезда",     emoji: "🌟", value: 30000, color: "#ff4757" },
+  { id: 36, name: "Огонь",      emoji: "🔥", value: 35000, color: "#ff4757" },
+  { id: 37, name: "Молния",     emoji: "⚡", value: 40000, color: "#ff4757" },
+  { id: 38, name: "Радуга",     emoji: "🌈", value: 50000, color: "#ff4757" }
 ];
 
+var MAX_SKINS = 100;
 var START_BALANCE = 1000;
 var START_INVENTORY = 5;
 var ADMIN_PASSWORD = "admin123";
-var LS_SKINS = "meme_upg_skins_v6";
-var LS_STATE = "meme_upg_state_v6";
+var LS_SKINS = "meme_upg_skins_v7";
+var LS_STATE = "meme_upg_state_v7";
 var CHANCE_PRESETS = [5, 10, 25, 50, 75, 90];
 
 var skins = [];
@@ -379,9 +370,18 @@ var inventoryGrid = document.getElementById("inventoryGrid");
 var shopGrid = document.getElementById("shopGrid");
 var toastEl = document.getElementById("toast");
 
-function saveSkins() { try { localStorage.setItem(LS_SKINS, JSON.stringify(skins)); } catch(e){} }
-function saveState() { try { localStorage.setItem(LS_STATE, JSON.stringify({ balance: balance, inventory: inventory })); } catch(e){} }
-function getSkin(id) { for (var i = 0; i < skins.length; i++) if (skins[i].id === id) return skins[i]; return null; }
+function saveSkins() {
+  try { localStorage.setItem(LS_SKINS, JSON.stringify(skins)); }
+  catch(e) { showToast("⚠️ Память переполнена! Уменьши фото или удали скины"); throw e; }
+}
+function saveState() {
+  try { localStorage.setItem(LS_STATE, JSON.stringify({ balance: balance, inventory: inventory })); }
+  catch(e) { showToast("⚠️ Память переполнена!"); }
+}
+function getSkin(id) {
+  for (var i = 0; i < skins.length; i++) if (skins[i].id === id) return skins[i];
+  return null;
+}
 
 function startNewGame() {
   balance = START_BALANCE;
@@ -403,12 +403,8 @@ function loadAll() {
 
   var st = null;
   try { st = JSON.parse(localStorage.getItem(LS_STATE)); } catch(e) {}
-
-  var valid = st
-    && typeof st.balance === "number"
-    && Array.isArray(st.inventory)
+  var valid = st && typeof st.balance === "number" && Array.isArray(st.inventory)
     && (st.balance > 0 || st.inventory.length > 0);
-
   if (valid) {
     balance = st.balance;
     inventory = st.inventory.filter(function(id){ return skins.some(function(s){ return s.id === id; }); });
@@ -466,7 +462,6 @@ function drawWheel() {
   var size = canvas.width;
   var cx = size/2, cy = size/2, r = size/2 - 10;
   ctx.clearRect(0, 0, size, size);
-
   var src = selectedSourceIndex !== null ? getSkin(inventory[selectedSourceIndex]) : null;
   var p = (src && currentTarget) ? Math.min(1, src.value / currentTarget.value) : 0.5;
   var startAngle = -Math.PI/2;
@@ -534,22 +529,20 @@ function drawWheel() {
   ctx.shadowColor = "rgba(0,0,0,.8)";
   ctx.shadowBlur = 6;
   if (p > 0.12) {
-    var mid2 = startAngle + Math.PI * p;
+    var m1 = startAngle + Math.PI * p;
     ctx.fillStyle = "#fff";
-    ctx.fillText("ПОБЕДА", cx + Math.cos(mid2)*r*0.85, cy + Math.sin(mid2)*r*0.85);
+    ctx.fillText("ПОБЕДА", cx + Math.cos(m1)*r*0.85, cy + Math.sin(m1)*r*0.85);
   }
   if (p < 0.88) {
-    var redMid2 = winEnd + (startAngle + Math.PI*2 - winEnd) / 2;
+    var m2 = winEnd + (startAngle + Math.PI*2 - winEnd) / 2;
     ctx.fillStyle = "rgba(255,255,255,.9)";
-    ctx.fillText("ПРОИГРЫШ", cx + Math.cos(redMid2)*r*0.85, cy + Math.sin(redMid2)*r*0.85);
+    ctx.fillText("ПРОИГРЫШ", cx + Math.cos(m2)*r*0.85, cy + Math.sin(m2)*r*0.85);
   }
   ctx.restore();
 }
 
 function skinVisual(skin) {
-  if (skin.img) {
-    return '<img src="' + skin.img + '" alt="" onerror="this.style.display=\'none\'">';
-  }
+  if (skin.img) return '<img src="' + skin.img + '" alt="" onerror="this.style.display=\'none\'">';
   return '<div class="emoji">' + skin.emoji + '</div>';
 }
 
@@ -619,7 +612,7 @@ function updateTarget() {
 
 function updateChanceInfo() {
   if (selectedSourceIndex === null) { chanceInfo.innerHTML = "👆 Нажми на скин ниже чтобы выбрать ставку"; return; }
-  if (!currentTarget) { chanceInfo.innerHTML = "Нет подходящей цели"; return; }
+  if (!currentTarget) { chanceInfo.innerHTML = "Нет подходящей цели — добавь скины в админке"; return; }
   var source = getSkin(inventory[selectedSourceIndex]);
   var realPct = (source.value / currentTarget.value * 100).toFixed(1);
   var profit = currentTarget.value - source.value;
@@ -678,23 +671,24 @@ function deselectSource() {
 function spawnConfetti() {
   var colors = ["#f1c40f", "#ff4757", "#2ed573", "#4a90e2", "#9b59b6", "#fff"];
   for (var i = 0; i < 60; i++) {
-    var p = document.createElement("div");
-    p.style.cssText = "position:fixed;width:8px;height:8px;pointer-events:none;z-index:9998;border-radius:2px;";
-    p.style.left = (window.innerWidth/2) + "px";
-    p.style.top = (window.innerHeight*0.4) + "px";
-    p.style.background = colors[Math.floor(Math.random()*colors.length)];
-    var angle = Math.random() * Math.PI * 2;
-    var dist = 150 + Math.random() * 400;
-    p.style.setProperty("--tx", (Math.cos(angle)*dist) + "px");
-    p.style.setProperty("--ty", (Math.sin(angle)*dist - 100) + "px");
-    p.style.setProperty("--rot", (Math.random()*900 - 450) + "deg");
-    p.style.animation = "confettiFly 1.4s ease-out forwards";
-    document.body.appendChild(p);
-    (function(el){ setTimeout(function(){ el.remove(); }, 1700); })(p);
+    (function() {
+      var p = document.createElement("div");
+      p.style.cssText = "position:fixed;width:8px;height:8px;pointer-events:none;z-index:9998;border-radius:2px;";
+      p.style.left = (window.innerWidth/2) + "px";
+      p.style.top = (window.innerHeight*0.4) + "px";
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 150 + Math.random() * 400;
+      p.style.setProperty("--tx", (Math.cos(angle)*dist) + "px");
+      p.style.setProperty("--ty", (Math.sin(angle)*dist - 100) + "px");
+      p.style.setProperty("--rot", (Math.random()*900 - 450) + "deg");
+      p.style.animation = "confettiFly 1.4s ease-out forwards";
+      document.body.appendChild(p);
+      setTimeout(function(){ p.remove(); }, 1700);
+    })();
   }
 }
 
-// add confetti keyframes dynamically
 var styleEl = document.createElement("style");
 styleEl.textContent = "@keyframes confettiFly{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(.3);opacity:0}}";
 document.head.appendChild(styleEl);
@@ -712,11 +706,9 @@ upgradeBtn.onclick = async function() {
   var win = Math.random() < realChance;
   var capturedTarget = currentTarget;
   var p = realChance;
-
   var phiDeg;
   if (win) phiDeg = 360 * p * (0.1 + Math.random() * 0.8);
   else phiDeg = 360 * p + (360 - 360 * p) * (0.1 + Math.random() * 0.8);
-
   var turns = 5 + Math.floor(Math.random() * 3);
   var k = Math.ceil((wheelRotation + turns * 360 + phiDeg) / 360);
   wheelRotation = 360 * k - phiDeg;
@@ -806,9 +798,7 @@ function renderShop() {
       '<div class="name" style="color:' + (skin.color || '#fff') + '">' + skin.name + '</div>' +
       '<div class="value">' + skin.value + ' 💎</div>' +
       '<div class="actions"><button class="buy"' + (buyDisabled ? " disabled" : "") + '>Купить</button></div>';
-    if (!buyDisabled) {
-      card.querySelector(".buy").onclick = function() { buySkin(skin); };
-    }
+    if (!buyDisabled) card.querySelector(".buy").onclick = function() { buySkin(skin); };
     shopGrid.appendChild(card);
   });
 }
@@ -817,8 +807,7 @@ function buySkin(skin) {
   if (balance < skin.value) { showToast("Недостаточно кристаллов"); return; }
   balance -= skin.value;
   inventory.push(skin.id);
-  saveState();
-  renderAll();
+  saveState(); renderAll();
   showToast("Куплен " + skin.name);
 }
 
@@ -830,8 +819,7 @@ function sellSkin(index) {
   inventory.splice(index, 1);
   if (selectedSourceIndex === index) { selectedSourceIndex = null; currentTarget = null; }
   else if (selectedSourceIndex !== null && selectedSourceIndex > index) selectedSourceIndex--;
-  saveState();
-  renderAll();
+  saveState(); renderAll();
   showToast("+" + skin.value + " 💎");
 }
 
@@ -851,20 +839,14 @@ function renderAll() {
 
 function switchTab(name) {
   var tabs = document.querySelectorAll(".tab");
-  for (var i = 0; i < tabs.length; i++) {
-    tabs[i].classList.toggle("active", tabs[i].dataset.tab === name);
-  }
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i].dataset.tab === name);
   var contents = document.querySelectorAll(".tab-content");
-  for (var j = 0; j < contents.length; j++) {
-    contents[j].classList.toggle("active", contents[j].id === "tab-" + name);
-  }
+  for (var j = 0; j < contents.length; j++) contents[j].classList.toggle("active", contents[j].id === "tab-" + name);
 }
 
 var allTabs = document.querySelectorAll(".tab");
 for (var ti = 0; ti < allTabs.length; ti++) {
-  (function(t) {
-    t.onclick = function() { switchTab(t.dataset.tab); };
-  })(allTabs[ti]);
+  (function(t) { t.onclick = function() { switchTab(t.dataset.tab); }; })(allTabs[ti]);
 }
 
 function showToast(text) {
@@ -874,21 +856,20 @@ function showToast(text) {
   showToast._t = setTimeout(function() { toastEl.classList.remove("show"); }, 2200);
 }
 
-// Reset
 document.getElementById("resetBtn").onclick = function() {
   if (!confirm("Сбросить игру? Баланс = 1000, инвентарь = 5 стартовых.")) return;
   startNewGame();
-  selectedSourceIndex = null;
-  currentTarget = null;
+  selectedSourceIndex = null; currentTarget = null;
   renderAll();
   showToast("Игра сброшена. 1000 💎 + 5 скинов");
 };
 
-// Admin
+// ============= АДМИНКА =============
 var adminBtn = document.getElementById("adminBtn");
 var adminModal = document.getElementById("adminModal");
 var closeAdmin = document.getElementById("closeAdmin");
 var adminListEl = document.getElementById("adminList");
+var skinCountEl = document.getElementById("skinCount");
 
 adminBtn.onclick = function() {
   var pwd = prompt("Пароль:");
@@ -904,6 +885,7 @@ function escapeAttr(s) {
 
 function renderAdminList() {
   adminListEl.innerHTML = "";
+  skinCountEl.textContent = skins.length + " / " + MAX_SKINS;
   skins.forEach(function(skin, i) {
     var row = document.createElement("div");
     row.className = "admin-row";
@@ -914,7 +896,8 @@ function renderAdminList() {
       '<input type="text" value="' + escapeAttr(skin.name) + '" data-field="name" data-idx="' + i + '">' +
       '<input type="number" value="' + skin.value + '" data-field="value" data-idx="' + i + '" min="1">' +
       '<input type="text" value="' + escapeAttr(skin.emoji) + '" data-field="emoji" data-idx="' + i + '" maxlength="4">' +
-      '<input type="text" value="' + escapeAttr(skin.img || "") + '" data-field="img" data-idx="' + i + '">' +
+      '<input type="text" value="' + escapeAttr(skin.img && skin.img.indexOf("data:") !== 0 ? skin.img : "") + '" data-field="img" data-idx="' + i + '" placeholder="URL или 📷">' +
+      '<button class="photoBtn" data-photo="' + i + '" title="Фото с iPad">📷</button>' +
       '<button class="del" data-del="' + i + '">✕</button>';
     adminListEl.appendChild(row);
   });
@@ -931,6 +914,10 @@ function renderAdminList() {
         else if (f === "img") skins[idx].img = inp.value.trim() || undefined;
       };
     })(inputs[ii]);
+  }
+  var photoBtns = adminListEl.querySelectorAll("[data-photo]");
+  for (var pi = 0; pi < photoBtns.length; pi++) {
+    (function(btn) { btn.onclick = function() { pickPhoto(+btn.dataset.photo); }; })(photoBtns[pi]);
   }
   var delBtns = adminListEl.querySelectorAll("[data-del]");
   for (var di = 0; di < delBtns.length; di++) {
@@ -951,17 +938,104 @@ function renderAdminList() {
   }
 }
 
+// ===== ЗАГРУЗКА ФОТО С iPad =====
+function pickPhoto(idx) {
+  if (!skins[idx]) return;
+  var input = document.createElement("input");
+  input.type = "file";
+  input.accept = "image/*";
+  input.style.display = "none";
+  document.body.appendChild(input);
+  input.onchange = function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) { input.remove(); return; }
+    if (file.size > 10 * 1024 * 1024) {
+      showToast("Файл больше 10 МБ");
+      input.remove();
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        // Сжимаем до 96x96
+        var maxSize = 96;
+        var w = img.width, h = img.height;
+        if (w > h && w > maxSize) { h = h * maxSize / w; w = maxSize; }
+        else if (h > maxSize) { w = w * maxSize / h; h = maxSize; }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var ccx = c.getContext("2d");
+        ccx.drawImage(img, 0, 0, w, h);
+        var dataUrl;
+        try { dataUrl = c.toDataURL("image/webp", 0.7); }
+        catch(err) { dataUrl = c.toDataURL("image/jpeg", 0.7); }
+        if (dataUrl.indexOf("data:image/webp") !== 0 && dataUrl.indexOf("data:image/jpeg") !== 0) {
+          dataUrl = c.toDataURL("image/jpeg", 0.7);
+        }
+        if (dataUrl.length > 30000) dataUrl = c.toDataURL("image/jpeg", 0.5);
+        if (dataUrl.length > 60000) {
+          showToast("Фото слишком большое даже после сжатия");
+          input.remove();
+          return;
+        }
+        skins[idx].img = dataUrl;
+        try {
+          saveSkins();
+        } catch(err) {
+          showToast("⚠️ Память переполнена — удали скины или фото");
+          skins[idx].img = undefined;
+          input.remove();
+          return;
+        }
+        renderAdminList();
+        preloadImages();
+        drawWheel();
+        renderOwnedRow();
+        renderInventory();
+        renderShop();
+        renderSourceSlot();
+        renderTargetSlot();
+        showToast("✅ Фото загружено");
+      };
+      img.onerror = function() { showToast("Не удалось прочитать картинку"); };
+      img.src = ev.target.result;
+      input.remove();
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
+// ===== КНОПКА "ДОБАВИТЬ СКИН" =====
 document.getElementById("addSkinBtn").onclick = function() {
+  if (skins.length >= MAX_SKINS) {
+    showToast("Максимум " + MAX_SKINS + " скинов");
+    return;
+  }
   var maxId = 0;
   for (var i = 0; i < skins.length; i++) if (skins[i].id > maxId) maxId = skins[i].id;
-  skins.push({ id: maxId + 1, name: "Новый мем", emoji: "❓", value: 100, color: "#8a8a8a" });
+  skins.push({
+    id: maxId + 1,
+    name: "Новый мем " + (skins.length + 1),
+    emoji: "❓",
+    value: 100,
+    color: "#8a8a8a"
+  });
   renderAdminList();
+  // Скролл вниз к новому
+  setTimeout(function() { adminListEl.scrollTop = adminListEl.scrollHeight; }, 50);
+  showToast("Добавлен скин " + (skins.length) + "/" + MAX_SKINS);
 };
+
 document.getElementById("saveAllBtn").onclick = function() {
-  saveSkins(); saveState(); preloadImages(); renderAll();
-  adminModal.classList.remove("open");
-  showToast("✅ Сохранено");
+  try {
+    saveSkins(); saveState(); preloadImages(); renderAll();
+    adminModal.classList.remove("open");
+    showToast("✅ Сохранено");
+  } catch(e) {}
 };
+
 document.getElementById("resetSkinsBtn").onclick = function() {
   if (!confirm("Сбросить скины к дефолтным?")) return;
   skins = JSON.parse(JSON.stringify(DEFAULT_SKINS));
@@ -969,18 +1043,16 @@ document.getElementById("resetSkinsBtn").onclick = function() {
   saveSkins(); saveState(); renderAdminList(); renderAll();
   showToast("Скины сброшены");
 };
+
 document.getElementById("resetGameBtn").onclick = function() {
   if (!confirm("Сбросить игру?")) return;
   startNewGame();
-  selectedSourceIndex = null;
-  currentTarget = null;
-  saveState();
-  renderAll();
+  selectedSourceIndex = null; currentTarget = null;
+  saveState(); renderAll();
   adminModal.classList.remove("open");
   showToast("Игра сброшена");
 };
 
-// СТАРТ
 loadAll();
 inventory = inventory.filter(function(id){ return skins.some(function(s){ return s.id === id; }); });
 preloadImages();
@@ -988,10 +1060,7 @@ renderAll();
 
 } catch (e) {
   var b = document.getElementById('errorBanner');
-  if (b) {
-    b.style.display = 'block';
-    b.textContent = '⚠️ Ошибка запуска: ' + e.message + ' | ' + (e.stack || '');
-  }
+  if (b) { b.style.display = 'block'; b.textContent = '⚠️ Ошибка: ' + e.message; }
   console.error(e);
 }
 })();
