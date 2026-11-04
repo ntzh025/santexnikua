@@ -3,305 +3,579 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Мем-рулетка — 10 картинок</title>
+<title>Мем-Апгрейдер</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, system-ui, sans-serif;
-    background: radial-gradient(circle at top, #1f2547, #0d0f1e);
-    color: #fff; min-height: 100vh; padding: 14px;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  h1 { font-size: 20px; margin-bottom: 6px; text-align: center; }
-  .balance { font-size: 16px; background: #2a2f55; padding: 6px 14px; border-radius: 10px; margin-bottom: 8px; }
-  .balance b { color: #f1c40f; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1f2547, #0d0f1e);
+  color: #fff; min-height: 100vh; padding: 12px;
+  display: flex; flex-direction: column; align-items: center;
+}
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; max-width: 900px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
+}
+h1 { font-size: 18px; }
+.admin-btn { background: #2a2f55; border: none; color: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; }
 
-  .goal { font-size: 13px; opacity: .85; margin-bottom: 10px; width: 100%; max-width: 340px; }
-  .progress { height: 10px; background: #2a2f55; border-radius: 6px; overflow: hidden; margin-top: 4px; }
-  .progress > div { height: 100%; background: linear-gradient(90deg, #4a90e2, #f1c40f); width: 0%; transition: width .4s; }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 900px; }
+@media (max-width: 700px) { main { grid-template-columns: 1fr; } }
 
-  .wheel-wrap { position: relative; width: min(88vw, 340px); height: min(88vw, 340px); margin: 0 auto 14px; }
-  canvas { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 30px rgba(120,140,255,0.25); transition: transform 3.6s cubic-bezier(.17,.67,.12,1); }
-  .pointer { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 28px solid #ff4757; z-index: 10; filter: drop-shadow(0 0 6px #ff4757); }
+.panel { background: rgba(26, 30, 58, 0.6); border-radius: 14px; padding: 12px; border: 1px solid rgba(255,255,255,.05); }
+.panel h2 { font-size: 15px; margin-bottom: 10px; opacity: .9; }
 
-  .buttons { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  button { padding: 12px 22px; font-size: 15px; border: none; border-radius: 10px; background: #ff4757; color: #fff; cursor: pointer; transition: transform .1s, opacity .2s; touch-action: manipulation; }
-  button:active:not(:disabled) { transform: scale(0.97); }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  button.secondary { background: #2a2f55; }
+.inventory { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px; max-height: 380px; overflow-y: auto; }
+.skin-card { background: #1a1e3a; border-radius: 8px; padding: 6px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: border-color .15s, transform .1s; }
+.skin-card:hover { transform: translateY(-1px); }
+.skin-card.selected { border-color: #f1c40f !important; }
+.skin-card .emoji { font-size: 26px; line-height: 1; }
+.skin-card img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; display: block; margin: 0 auto; }
+.skin-card .name { font-size: 10px; margin-top: 3px; line-height: 1.2; overflow: hidden; }
+.skin-card .value { font-size: 10px; opacity: .7; margin-top: 2px; }
 
-  .result { margin-top: 12px; text-align: center; min-height: 80px; font-size: 16px; width: 100%; max-width: 360px; }
-  .result img { width: 70px; height: 70px; object-fit: cover; border-radius: 10px; display: block; margin: 0 auto 6px; }
-  .result .name { font-weight: bold; font-size: 17px; margin-bottom: 3px; }
-  .result .meta { font-size: 13px; opacity: .8; }
+.upgrader-visual { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.slot { flex: 1; min-height: 130px; background: #0f1230; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border: 2px solid rgba(255,255,255,.1); }
+.slot.filled { border-color: #4a90e2; }
+.slot.target { border-color: #ff4757; }
+.slot .empty-label { opacity: .4; font-size: 12px; text-align: center; }
+.slot .emoji { font-size: 38px; line-height: 1; }
+.slot img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; display: block; }
+.slot .name { font-size: 11px; margin-top: 4px; text-align: center; }
+.slot .value { font-size: 11px; opacity: .8; margin-top: 2px; }
+.arrow { font-size: 22px; opacity: .6; }
 
-  h2 { font-size: 17px; margin: 18px 0 10px; align-self: flex-start; width: 100%; max-width: 500px; }
-  .inventory { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; width: 100%; max-width: 500px; }
-  .card { background: #1a1e3a; border-radius: 10px; padding: 8px 6px; text-align: center; border-left: 3px solid #b0b0b0; font-size: 12px; }
-  .card.rare { border-left-color: #4a90e2; }
-  .card.epic { border-left-color: #9b59b6; }
-  .card.legendary { border-left-color: #f1c40f; }
-  .card img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; margin-bottom: 4px; background: #2a2f55; }
-  .card .name { font-weight: bold; margin: 2px 0; font-size: 11px; line-height: 1.2; }
-  .card .value { opacity: .7; font-size: 11px; }
+.shake { animation: shake .4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
 
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #f1c40f; color: #1a1e3a; padding: 12px 20px; border-radius: 10px; font-weight: bold; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 100; }
-  .toast.show { opacity: 1; }
+.chance-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.chance-btn { flex: 1; min-width: 55px; padding: 8px 4px; border: none; border-radius: 8px; background: #2a2f55; color: #fff; cursor: pointer; font-size: 13px; font-weight: bold; }
+.chance-btn.active { background: #f1c40f; color: #1a1e3a; }
+.chance-btn:disabled { opacity: .3; cursor: not-allowed; }
+
+.chance-info { text-align: center; font-size: 12px; opacity: .85; margin-bottom: 10px; min-height: 16px; }
+
+.upgrade-btn { width: 100%; padding: 14px; border: none; border-radius: 10px; background: linear-gradient(90deg, #ff4757, #f1c40f); color: #fff; font-size: 17px; font-weight: bold; cursor: pointer; touch-action: manipulation; }
+.upgrade-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+.result { margin-top: 10px; text-align: center; min-height: 32px; font-size: 14px; font-weight: bold; line-height: 1.4; }
+.result.win { color: #2ed573; }
+.result.lose { color: #ff4757; }
+
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 1000; padding: 12px; overflow-y: auto; }
+.modal.open { display: block; }
+.modal-content { background: #1a1e3a; border-radius: 14px; max-width: 850px; margin: 0 auto; padding: 16px; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-header h2 { font-size: 17px; }
+.close-btn { background: #ff4757; border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+
+.admin-row { display: grid; grid-template-columns: 44px 1fr 90px 50px 1fr 36px; gap: 5px; align-items: center; margin-bottom: 5px; padding: 5px; background: #0f1230; border-radius: 8px; font-size: 12px; }
+.admin-row .preview { font-size: 22px; text-align: center; }
+.admin-row img.preview { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; display: block; margin: 0 auto; }
+.admin-row input { padding: 6px; border: 1px solid #2a2f55; border-radius: 6px; background: #1a1e3a; color: #fff; width: 100%; font-size: 12px; }
+.admin-row .del { background: #ff4757; border: none; color: #fff; width: 32px; height: 32px; border-radius: 6px; cursor: pointer; }
+
+.admin-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.admin-actions button { padding: 10px 16px; border: none; border-radius: 8px; background: #2a2f55; color: #fff; cursor: pointer; font-size: 14px; }
+.admin-actions .primary { background: #2ed573; }
+.admin-actions .danger { background: #ff4757; }
+.small-hint { font-size: 11px; opacity: .6; margin-top: 10px; line-height: 1.4; }
 </style>
 </head>
 <body>
-  <h1>🎰 Мем-рулетка</h1>
-  <div class="balance">Кристаллы: <b id="balance">0</b> / 1000</div>
 
-  <div class="goal">
-    Цель: собрать 1000 кристаллов
-    <div class="progress"><div id="progressBar"></div></div>
+<header>
+  <h1>🎰 Мем-Апгрейдер</h1>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <div style="font-size:13px">Скинов: <b id="invCount">0</b> · Стоимость: <b id="invValue">0</b> кр.</div>
+    <button class="admin-btn" id="adminBtn">⚙️</button>
   </div>
+</header>
 
-  <div class="wheel-wrap">
-    <div class="pointer"></div>
-    <canvas id="wheel" width="340" height="340"></canvas>
+<main>
+  <section class="panel">
+    <h2>🎒 Инвентарь</h2>
+    <div class="inventory" id="inventory"></div>
+    <div class="small-hint" id="invHint">Нажми на скин → выбери процент → апгрейд.</div>
+  </section>
+
+  <section class="panel">
+    <h2>⬆️ Апгрейд</h2>
+    <div class="upgrader-visual">
+      <div class="slot" id="sourceSlot"><div class="empty-label">Выбери<br>скин</div></div>
+      <div class="arrow">→</div>
+      <div class="slot target" id="targetSlot"><div class="empty-label">Цель<br>апгрейда</div></div>
+    </div>
+
+    <div class="chance-row" id="chanceRow"></div>
+    <div class="chance-info" id="chanceInfo"></div>
+
+    <button class="upgrade-btn" id="upgradeBtn" disabled>Апгрейд</button>
+    <div class="result" id="result"></div>
+  </section>
+</main>
+
+<div class="modal" id="adminModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>⚙️ Админ-панель</h2>
+      <button class="close-btn" id="closeAdmin">✕</button>
+    </div>
+    <div id="adminList"></div>
+    <div class="admin-actions">
+      <button id="addSkinBtn">+ Добавить скин</button>
+      <button class="primary" id="saveSkinsBtn">💾 Сохранить</button>
+      <button class="danger" id="resetSkinsBtn">🔄 Сброс скинов</button>
+      <button class="danger" id="resetGameBtn">🎲 Сброс игры</button>
+    </div>
+    <div class="small-hint">
+      💡 Стоимость влияет на шанс: чем дороже цель — тем меньше шанс победы.<br>
+      🔑 Пароль по умолчанию: <b>admin123</b> (меняется в коде, константа ADMIN_PASSWORD).
+    </div>
   </div>
-
-  <div class="buttons">
-    <button id="spinBtn">Крутить (50)</button>
-    <button id="resetBtn" class="secondary">Сброс</button>
-  </div>
-
-  <div id="result" class="result"></div>
-
-  <h2>🎒 Коллекция</h2>
-  <div id="inventory" class="inventory"></div>
-
-  <div id="toast" class="toast"></div>
+</div>
 
 <script>
-// ===== НАСТРОЙКИ =====
-const SPIN_COST = 50;          // стоимость прокрута
-const START_BALANCE = 100;     // стартовый баланс
-const GOAL = 1000;             // цель
-
-// ===== ВАШИ 10 КАРТИНОК =====
-// Замените URL на свои. Можно использовать ссылки с GitHub (raw.githubusercontent.com)
-// или загрузить картинки в папку images рядом с index.html и писать "images/1.png"
-const MEMES = [
-  { id: 1,  name: "Мем 1",  img: "https://via.placeholder.com/128/8a8a8a/ffffff?text=1",  rarity: "common",    value: 30,   weight: 30, color: "#8a8a8a" },
-  { id: 2,  name: "Мем 2",  img: "https://via.placeholder.com/128/6f6f6f/ffffff?text=2",  rarity: "common",    value: 40,   weight: 25, color: "#6f6f6f" },
-  { id: 3,  name: "Мем 3",  img: "https://via.placeholder.com/128/7a7a7a/ffffff?text=3",  rarity: "common",    value: 50,   weight: 20, color: "#7a7a7a" },
-  { id: 4,  name: "Мем 4",  img: "https://via.placeholder.com/128/4a90e2/ffffff?text=4",  rarity: "rare",      value: 120,  weight: 10, color: "#4a90e2" },
-  { id: 5,  name: "Мем 5",  img: "https://via.placeholder.com/128/3b78c4/ffffff?text=5",  rarity: "rare",      value: 150,  weight: 8,  color: "#3b78c4" },
-  { id: 6,  name: "Мем 6",  img: "https://via.placeholder.com/128/5a9bd4/ffffff?text=6",  rarity: "rare",      value: 180,  weight: 6,  color: "#5a9bd4" },
-  { id: 7,  name: "Мем 7",  img: "https://via.placeholder.com/128/9b59b6/ffffff?text=7",  rarity: "epic",      value: 300,  weight: 4,  color: "#9b59b6" },
-  { id: 8,  name: "Мем 8",  img: "https://via.placeholder.com/128/8546a0/ffffff?text=8",  rarity: "epic",      value: 400,  weight: 3,  color: "#8546a0" },
-  { id: 9,  name: "Мем 9",  img: "https://via.placeholder.com/128/b07ad0/ffffff?text=9",  rarity: "epic",      value: 500,  weight: 2,  color: "#b07ad0" },
-  { id: 10, name: "Мем 10", img: "https://via.placeholder.com/128/f1c40f/1a1e3a?text=10", rarity: "legendary", value: 900,  weight: 1,  color: "#f1c40f" },
+// ========== 35 СКИНОВ ==========
+const DEFAULT_SKINS = [
+  // common
+  { id: 1,  name: "Pepe",       emoji: "🐸", value: 50,   rarity: "common",    color: "#8a8a8a" },
+  { id: 2,  name: "Doge",       emoji: "🐶", value: 65,   rarity: "common",    color: "#8a8a8a" },
+  { id: 3,  name: "Кот",        emoji: "😹", value: 80,   rarity: "common",    color: "#8a8a8a" },
+  { id: 4,  name: "Утка",       emoji: "🦆", value: 100,  rarity: "common",    color: "#8a8a8a" },
+  { id: 5,  name: "Черепаха",   emoji: "🐢", value: 120,  rarity: "common",    color: "#8a8a8a" },
+  { id: 6,  name: "Кролик",     emoji: "🐰", value: 140,  rarity: "common",    color: "#8a8a8a" },
+  { id: 7,  name: "Панда",      emoji: "🐼", value: 160,  rarity: "common",    color: "#8a8a8a" },
+  // rare
+  { id: 8,  name: "Лиса",       emoji: "🦊", value: 200,  rarity: "rare",      color: "#4a90e2" },
+  { id: 9,  name: "Коала",      emoji: "🐨", value: 250,  rarity: "rare",      color: "#4a90e2" },
+  { id: 10, name: "Лев",        emoji: "🦁", value: 320,  rarity: "rare",      color: "#4a90e2" },
+  { id: 11, name: "Тигр",       emoji: "🐯", value: 400,  rarity: "rare",      color: "#4a90e2" },
+  { id: 12, name: "Волк",       emoji: "🐺", value: 480,  rarity: "rare",      color: "#4a90e2" },
+  { id: 13, name: "Сова",       emoji: "🦉", value: 560,  rarity: "rare",      color: "#4a90e2" },
+  { id: 14, name: "Орёл",       emoji: "🦅", value: 650,  rarity: "rare",      color: "#4a90e2" },
+  // epic
+  { id: 15, name: "Дракон",     emoji: "🐉", value: 800,  rarity: "epic",      color: "#9b59b6" },
+  { id: 16, name: "Единорог",   emoji: "🦄", value: 950,  rarity: "epic",      color: "#9b59b6" },
+  { id: 17, name: "Пришелец",   emoji: "👽", value: 1100, rarity: "epic",      color: "#9b59b6" },
+  { id: 18, name: "Робот",      emoji: "🤖", value: 1300, rarity: "epic",      color: "#9b59b6" },
+  { id: 19, name: "Монстр",     emoji: "👾", value: 1500, rarity: "epic",      color: "#9b59b6" },
+  { id: 20, name: "Тыква",      emoji: "🎃", value: 1700, rarity: "epic",      color: "#9b59b6" },
+  { id: 21, name: "Череп",      emoji: "💀", value: 1900, rarity: "epic",      color: "#9b59b6" },
+  // legendary
+  { id: 22, name: "Призрак",    emoji: "👻", value: 2200, rarity: "legendary", color: "#f1c40f" },
+  { id: 23, name: "Зомби",      emoji: "🧟", value: 2600, rarity: "legendary", color: "#f1c40f" },
+  { id: 24, name: "Супергерой", emoji: "🦸", value: 3000, rarity: "legendary", color: "#f1c40f" },
+  { id: 25, name: "Волшебник",  emoji: "🧙", value: 3500, rarity: "legendary", color: "#f1c40f" },
+  { id: 26, name: "Вампир",     emoji: "🧛", value: 4000, rarity: "legendary", color: "#f1c40f" },
+  { id: 27, name: "Русалка",    emoji: "🧜", value: 4500, rarity: "legendary", color: "#f1c40f" },
+  { id: 28, name: "Джин",       emoji: "🧞", value: 5000, rarity: "legendary", color: "#f1c40f" },
+  // mythic
+  { id: 29, name: "Король",     emoji: "👑", value: 6000,  rarity: "mythic", color: "#ff4757" },
+  { id: 30, name: "Алмаз",      emoji: "💎", value: 7000,  rarity: "mythic", color: "#ff4757" },
+  { id: 31, name: "Кубок",      emoji: "🏆", value: 8000,  rarity: "mythic", color: "#ff4757" },
+  { id: 32, name: "Звезда",     emoji: "🌟", value: 9500,  rarity: "mythic", color: "#ff4757" },
+  { id: 33, name: "Огонь",      emoji: "🔥", value: 11000, rarity: "mythic", color: "#ff4757" },
+  { id: 34, name: "Молния",     emoji: "⚡", value: 13000, rarity: "mythic", color: "#ff4757" },
+  { id: 35, name: "Радуга",     emoji: "🌈", value: 16000, rarity: "mythic", color: "#ff4757" },
 ];
 
-const RARITY_LABEL = {
-  common: "Обычный",
-  rare: "Редкий",
-  epic: "Эпический",
-  legendary: "Легендарный",
-};
+const CHANCE_PRESETS = [5, 10, 25, 50, 75, 90];
+const LS_SKINS = "meme_upgrader_skins_v1";
+const LS_STATE = "meme_upgrader_state_v1";
+const ADMIN_PASSWORD = "admin123";
 
-// Стартовая картинка (выдаётся при первом входе)
-const STARTER_MEME = { id: 0, name: "Стартовый мем", img: "https://via.placeholder.com/128/2a2f55/ffffff?text=Start", rarity: "common", value: 10 };
+let skins = [];
+let inventory = [];
+let selectedSourceIndex = null;
+let selectedChance = 50;
+let currentTarget = null;
+let upgrading = false;
 
-// ===== СОСТОЯНИЕ =====
-let state = { balance: START_BALANCE, inventory: [STARTER_MEME], won: false };
+// ===== ЗАГРУЗКА =====
+function loadSkins() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS_SKINS));
+    if (Array.isArray(s) && s.length > 0) return s;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_SKINS));
+}
+function saveSkins() { localStorage.setItem(LS_SKINS, JSON.stringify(skins)); }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem("meme_roulette_v2");
-    if (raw) state = JSON.parse(raw);
+    const s = JSON.parse(localStorage.getItem(LS_STATE));
+    if (s && Array.isArray(s.inventory)) return s;
   } catch (e) {}
-  if (typeof state.balance !== "number") state.balance = START_BALANCE;
-  if (!Array.isArray(state.inventory) || !state.inventory.length) state.inventory = [STARTER_MEME];
-  if (typeof state.won !== "boolean") state.won = false;
+  return null;
 }
-function saveState() { localStorage.setItem("meme_roulette_v2", JSON.stringify(state)); }
+function saveState() { localStorage.setItem(LS_STATE, JSON.stringify({ inventory })); }
 
-// ===== ЗАГРУЗКА КАРТИНОК ДЛЯ КОЛЕСА =====
-const images = {};
-let imagesReady = 0;
-MEMES.forEach((m) => {
-  const img = new Image();
-  img.crossOrigin = "anonymous";
-  img.onload = () => { imagesReady++; drawWheel(currentRotation); };
-  img.onerror = () => { imagesReady++; drawWheel(currentRotation); };
-  img.src = m.img;
-  images[m.id] = img;
-});
-
-// ===== КОЛЕСО =====
-const canvas = document.getElementById("wheel");
-const ctx = canvas.getContext("2d");
-const N = MEMES.length;
-const ARC = (2 * Math.PI) / N;
-let currentRotation = 0;
-
-function drawWheel(rotation = 0) {
-  const size = canvas.width;
-  const cx = size / 2, cy = size / 2, r = size / 2 - 6;
-  ctx.clearRect(0, 0, size, size);
-  for (let i = 0; i < N; i++) {
-    const start = i * ARC + rotation;
-    const end = start + ARC;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, start, end);
-    ctx.fillStyle = MEMES[i].color;
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,.6)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // картинка мема на секторе
-    const img = images[MEMES[i].id];
-    const midAngle = start + ARC / 2;
-    const imgR = r * 0.72;
-    const ix = cx + Math.cos(midAngle) * imgR;
-    const iy = cy + Math.sin(midAngle) * imgR;
-    const imgSize = r * 0.28;
-
-    if (img && img.complete && img.naturalWidth > 0) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(ix, iy, imgSize / 2, 0, Math.PI * 2);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(img, ix - imgSize / 2, iy - imgSize / 2, imgSize, imgSize);
-      ctx.restore();
-    } else {
-      // fallback — номер мема
-      ctx.save();
-      ctx.fillStyle = "#fff";
-      ctx.font = `bold ${Math.floor(r * 0.12)}px system-ui`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(MEMES[i].id, ix, iy);
-      ctx.restore();
-    }
-  }
-}
-drawWheel();
-
-// ===== UI =====
-const balanceEl = document.getElementById("balance");
-const progressBar = document.getElementById("progressBar");
-const resultEl = document.getElementById("result");
-const inventoryEl = document.getElementById("inventory");
-const spinBtn = document.getElementById("spinBtn");
-const resetBtn = document.getElementById("resetBtn");
-const toastEl = document.getElementById("toast");
-
-function showToast(text) {
-  toastEl.textContent = text;
-  toastEl.classList.add("show");
-  setTimeout(() => toastEl.classList.remove("show"), 2200);
+function newGame() {
+  const commons = skins.filter(s => s.rarity === "common");
+  const shuffled = [...commons].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, 5).map(s => s.id);
 }
 
-function render() {
-  balanceEl.textContent = state.balance;
-  const pct = Math.min(100, (state.balance / GOAL) * 100);
-  progressBar.style.width = pct + "%";
+function getSkinById(id) { return skins.find(s => s.id === id); }
 
-  inventoryEl.innerHTML = "";
-  for (const item of [...state.inventory].reverse()) {
-    const div = document.createElement("div");
-    div.className = `card ${item.rarity}`;
-    div.innerHTML = `
-      <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">
-      <div class="name">${item.name}</div>
-      <div class="value">${item.value} кр.</div>
+// ===== РЕНДЕР ИНВЕНТАРЯ =====
+const invEl = document.getElementById("inventory");
+const invCountEl = document.getElementById("invCount");
+const invValueEl = document.getElementById("invValue");
+
+function renderInventory() {
+  invEl.innerHTML = "";
+  if (inventory.length === 0) {
+    invEl.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:20px">
+        <div style="opacity:.6;margin-bottom:10px">Инвентарь пуст</div>
+        <button id="giveStarterBtn" style="padding:10px 20px;background:#2ed573;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px">Получить 5 стартовых</button>
+      </div>
     `;
-    inventoryEl.appendChild(div);
-  }
-
-  spinBtn.disabled = state.balance < SPIN_COST || state.won;
-  if (state.won) spinBtn.textContent = "🏆 Цель достигнута!";
-  else spinBtn.textContent = `Крутить (${SPIN_COST})`;
-}
-
-function pickMeme() {
-  const total = MEMES.reduce((s, x) => s + x.weight, 0);
-  let r = Math.random() * total;
-  for (const m of MEMES) {
-    r -= m.weight;
-    if (r <= 0) return m;
-  }
-  return MEMES[0];
-}
-
-// ===== КРУТКА =====
-let spinning = false;
-spinBtn.onclick = () => {
-  if (spinning || state.won) return;
-  if (state.balance < SPIN_COST) {
-    resultEl.innerHTML = '<div style="color:#ff4757">Не хватает кристаллов!</div>';
+    document.getElementById("giveStarterBtn").onclick = giveStarter;
+    invCountEl.textContent = 0;
+    invValueEl.textContent = 0;
     return;
   }
 
-  spinning = true;
-  spinBtn.disabled = true;
-  resultEl.textContent = "Крутим...";
+  let totalValue = 0;
+  inventory.forEach((skinId, index) => {
+    const skin = getSkinById(skinId);
+    if (!skin) return;
+    totalValue += skin.value;
 
-  state.balance -= SPIN_COST;
-  const meme = pickMeme();
-  state.balance += meme.value;
-  state.inventory.push({ ...meme, ts: Date.now() });
+    const card = document.createElement("div");
+    card.className = "skin-card";
+    if (selectedSourceIndex === index) card.classList.add("selected");
+    card.style.boxShadow = `inset 0 0 0 1px ${skin.color}44`;
 
-  // проверка цели
-  if (state.balance >= GOAL && !state.won) {
-    state.won = true;
-  }
-  saveState();
-  render();
+    const visual = skin.img
+      ? `<img src="${skin.img}" alt="${skin.name}" onerror="this.outerHTML='<div class=\\'emoji\\'>${skin.emoji}</div>'">`
+      : `<div class="emoji">${skin.emoji}</div>`;
 
-  const index = MEMES.findIndex((m) => m.id === meme.id);
-  const targetRotation =
-    currentRotation +
-    2 * Math.PI * (4 + Math.random() * 2) +
-    (2 * Math.PI - index * ARC - ARC / 2);
-
-  canvas.style.transform = `rotate(${targetRotation}rad)`;
-
-  setTimeout(() => {
-    canvas.style.transition = "none";
-    currentRotation = targetRotation % (2 * Math.PI);
-    drawWheel(currentRotation);
-    canvas.style.transform = "rotate(0rad)";
-    requestAnimationFrame(() => {
-      canvas.style.transition = "transform 3.6s cubic-bezier(.17,.67,.12,1)";
-    });
-
-    resultEl.innerHTML = `
-      <img src="${meme.img}" alt="${meme.name}" onerror="this.style.display='none'">
-      <div class="name" style="color:${meme.color}">${meme.name}</div>
-      <div class="meta">${RARITY_LABEL[meme.rarity]} • +${meme.value} кристаллов</div>
+    card.innerHTML = `
+      ${visual}
+      <div class="name" style="color:${skin.color}">${skin.name}</div>
+      <div class="value">${skin.value} кр.</div>
     `;
-    spinning = false;
-    render();
+    card.onclick = () => selectSource(index);
+    invEl.appendChild(card);
+  });
 
-    if (state.won) {
-      setTimeout(() => showToast("🏆 Победа! Ты собрал 1000 кристаллов!"), 400);
-    } else if (state.balance < SPIN_COST) {
-      setTimeout(() => showToast("Кристаллы кончились. Нажми «Сброс»."), 400);
-    }
-  }, 3700);
-};
+  invCountEl.textContent = inventory.length;
+  invValueEl.textContent = totalValue;
+}
 
-resetBtn.onclick = () => {
-  state = { balance: START_BALANCE, inventory: [STARTER_MEME], won: false };
+function giveStarter() {
+  const commons = skins.filter(s => s.rarity === "common");
+  const shuffled = [...commons].sort(() => Math.random() - 0.5);
+  shuffled.slice(0, 5).forEach(s => inventory.push(s.id));
   saveState();
-  render();
-  resultEl.innerHTML = "";
-  showToast("Прогресс сброшен. Старт: 100 кристаллов");
+  renderInventory();
+}
+
+// ===== ВЫБОР ИСТОЧНИКА =====
+const sourceSlotEl = document.getElementById("sourceSlot");
+const targetSlotEl = document.getElementById("targetSlot");
+const chanceRowEl = document.getElementById("chanceRow");
+const chanceInfoEl = document.getElementById("chanceInfo");
+const upgradeBtn = document.getElementById("upgradeBtn");
+const resultEl = document.getElementById("result");
+
+function selectSource(index) {
+  if (upgrading) return;
+  const skin = getSkinById(inventory[index]);
+  if (!skin) return;
+
+  selectedSourceIndex = index;
+  currentTarget = null;
+  resultEl.textContent = "";
+  resultEl.className = "result";
+
+  renderInventory();
+  renderSourceSlot();
+  renderChanceButtons();
+  updateTarget();
+}
+
+function renderSourceSlot() {
+  if (selectedSourceIndex === null) {
+    sourceSlotEl.innerHTML = '<div class="empty-label">Выбери<br>скин</div>';
+    sourceSlotEl.classList.remove("filled");
+    return;
+  }
+  const skin = getSkinById(inventory[selectedSourceIndex]);
+  if (!skin) return;
+  sourceSlotEl.classList.add("filled");
+  const visual = skin.img
+    ? `<img src="${skin.img}" alt="${skin.name}" onerror="this.outerHTML='<div class=\\'emoji\\'>${skin.emoji}</div>'">`
+    : `<div class="emoji">${skin.emoji}</div>`;
+  sourceSlotEl.innerHTML = `
+    <div style="font-size:10px;opacity:.6;margin-bottom:2px">СТАВКА</div>
+    ${visual}
+    <div class="name" style="color:${skin.color}">${skin.name}</div>
+    <div class="value">${skin.value} кр.</div>
+  `;
+}
+
+function renderChanceButtons() {
+  chanceRowEl.innerHTML = "";
+  CHANCE_PRESETS.forEach(pct => {
+    const btn = document.createElement("button");
+    btn.className = "chance-btn";
+    if (pct === selectedChance) btn.classList.add("active");
+    btn.textContent = pct + "%";
+    btn.onclick = () => {
+      if (upgrading) return;
+      selectedChance = pct;
+      renderChanceButtons();
+      updateTarget();
+    };
+    chanceRowEl.appendChild(btn);
+  });
+}
+
+// ===== РАСЧЁТ ЦЕЛИ =====
+function calculateTarget() {
+  if (selectedSourceIndex === null) return null;
+  const source = getSkinById(inventory[selectedSourceIndex]);
+  if (!source) return null;
+
+  const targetValue = source.value * 100 / selectedChance;
+
+  let candidates = skins.filter(s =>
+    s.value > source.value * 1.1 &&
+    s.value >= targetValue * 0.6 &&
+    s.value <= targetValue * 1.6
+  );
+
+  if (candidates.length === 0) {
+    const above = skins.filter(s => s.value > source.value * 1.1);
+    if (above.length === 0) return null;
+    above.sort((a, b) => Math.abs(a.value - targetValue) - Math.abs(b.value - targetValue));
+    candidates = [above[0]];
+  }
+
+  // Берём ближайший к targetValue
+  candidates.sort((a, b) => Math.abs(a.value - targetValue) - Math.abs(b.value - targetValue));
+  return candidates[0];
+}
+
+function updateTarget() {
+  currentTarget = calculateTarget();
+  renderTargetSlot();
+  updateChanceInfo();
+  updateUpgradeButton();
+}
+
+function renderTargetSlot() {
+  if (!currentTarget) {
+    targetSlotEl.innerHTML = '<div class="empty-label">Нет<br>цели</div>';
+    return;
+  }
+  const visual = currentTarget.img
+    ? `<img src="${currentTarget.img}" alt="${currentTarget.name}" onerror="this.outerHTML='<div class=\\'emoji\\'>${currentTarget.emoji}</div>'">`
+    : `<div class="emoji">${currentTarget.emoji}</div>`;
+  targetSlotEl.innerHTML = `
+    <div style="font-size:10px;opacity:.6;margin-bottom:2px">ЦЕЛЬ</div>
+    ${visual}
+    <div class="name" style="color:${currentTarget.color}">${currentTarget.name}</div>
+    <div class="value">${currentTarget.value} кр.</div>
+  `;
+}
+
+function updateChanceInfo() {
+  if (selectedSourceIndex === null || !currentTarget) {
+    chanceInfoEl.innerHTML = "";
+    return;
+  }
+  const source = getSkinById(inventory[selectedSourceIndex]);
+  const actual = (source.value / currentTarget.value * 100).toFixed(1);
+  const profit = currentTarget.value - source.value;
+  chanceInfoEl.innerHTML = `Фактический шанс: <b style="color:#f1c40f">${actual}%</b> · Профит: <b style="color:#2ed573">+${profit}</b> кр.`;
+}
+
+function updateUpgradeButton() {
+  upgradeBtn.disabled = selectedSourceIndex === null || !currentTarget || upgrading;
+}
+
+// ===== АПГРЕЙД =====
+upgradeBtn.onclick = async () => {
+  if (upgrading || selectedSourceIndex === null || !currentTarget) return;
+  const source = getSkinById(inventory[selectedSourceIndex]);
+  if (!source) return;
+
+  upgrading = true;
+  upgradeBtn.disabled = true;
+  resultEl.textContent = "Крутим...";
+  resultEl.className = "result";
+
+  sourceSlotEl.classList.add("shake");
+  targetSlotEl.classList.add("shake");
+
+  await new Promise(r => setTimeout(r, 800));
+
+  sourceSlotEl.classList.remove("shake");
+  targetSlotEl.classList.remove("shake");
+
+  const realChance = Math.min(1, source.value / currentTarget.value);
+  const win = Math.random() < realChance;
+  const capturedTarget = currentTarget;
+
+  if (win) {
+    inventory.splice(selectedSourceIndex, 1);
+    inventory.push(capturedTarget.id);
+    resultEl.textContent = `🎉 АПГРЕЙД! Ты получил ${capturedTarget.name} (${capturedTarget.value} кр.)`;
+    resultEl.className = "result win";
+  } else {
+    inventory.splice(selectedSourceIndex, 1);
+    resultEl.textContent = `💀 Провал. ${source.name} сгорел.`;
+    resultEl.className = "result lose";
+  }
+
+  saveState();
+  selectedSourceIndex = null;
+  currentTarget = null;
+  upgrading = false;
+
+  renderInventory();
+  renderSourceSlot();
+  renderTargetSlot();
+  updateChanceInfo();
+  updateUpgradeButton();
 };
 
-// ===== СТАРТ =====
-loadState();
-render();
+// ===== АДМИН =====
+const adminBtn = document.getElementById("adminBtn");
+const adminModal = document.getElementById("adminModal");
+const closeAdmin = document.getElementById("closeAdmin");
+const adminListEl = document.getElementById("adminList");
+
+adminBtn.onclick = () => {
+  const pwd = prompt("Пароль администратора:");
+  if (pwd === ADMIN_PASSWORD) { adminModal.classList.add("open"); renderAdminList(); }
+  else if (pwd !== null) alert("Неверный пароль");
+};
+
+closeAdmin.onclick = () => adminModal.classList.remove("open");
+
+function renderAdminList() {
+  adminListEl.innerHTML = "";
+  skins.forEach((skin, i) => {
+    const row = document.createElement("div");
+    row.className = "admin-row";
+
+    const preview = skin.img
+      ? `<img class="preview" src="${skin.img}" alt="" onerror="this.outerHTML='<div class=\\'preview\\'>${skin.emoji}</div>'">`
+      : `<div class="preview">${skin.emoji}</div>`;
+
+    row.innerHTML = `
+      ${preview}
+      <input type="text" value="${skin.name}" data-field="name" data-idx="${i}" placeholder="Название">
+      <input type="number" value="${skin.value}" data-field="value" data-idx="${i}" placeholder="Цена" min="1">
+      <input type="text" value="${skin.emoji}" data-field="emoji" data-idx="${i}" placeholder="😀" maxlength="4">
+      <input type="text" value="${skin.img || ''}" data-field="img" data-idx="${i}" placeholder="URL картинки (опц.)">
+      <button class="del" data-del="${i}">✕</button>
+    `;
+    adminListEl.appendChild(row);
+  });
+
+  adminListEl.querySelectorAll("input").forEach(inp => {
+    inp.oninput = () => {
+      const idx = +inp.dataset.idx;
+      const field = inp.dataset.field;
+      if (field === "value") skins[idx].value = Math.max(1, parseInt(inp.value) || 1);
+      else if (field === "name") skins[idx].name = inp.value;
+      else if (field === "emoji") skins[idx].emoji = inp.value || "❓";
+      else if (field === "img") skins[idx].img = inp.value.trim();
+    };
+  });
+
+  adminListEl.querySelectorAll("[data-del]").forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.del;
+      if (confirm(`Удалить скин "${skins[idx].name}"?`)) {
+        const removedId = skins[idx].id;
+        skins.splice(idx, 1);
+        inventory = inventory.filter(id => id !== removedId);
+        selectedSourceIndex = null;
+        currentTarget = null;
+        saveState();
+        renderAdminList();
+        renderInventory();
+        renderSourceSlot();
+        renderTargetSlot();
+        updateChanceInfo();
+        updateUpgradeButton();
+      }
+    };
+  });
+}
+
+document.getElementById("addSkinBtn").onclick = () => {
+  const newId = Math.max(0, ...skins.map(s => s.id)) + 1;
+  skins.push({ id: newId, name: "Новый скин", emoji: "❓", value: 100, rarity: "common", color: "#8a8a8a" });
+  renderAdminList();
+  setTimeout(() => adminListEl.scrollTop = adminListEl.scrollHeight, 50);
+};
+
+document.getElementById("saveSkinsBtn").onclick = () => {
+  saveSkins();
+  renderInventory();
+  renderSourceSlot();
+  updateTarget();
+  alert("✅ Скины сохранены!");
+};
+
+document.getElementById("resetSkinsBtn").onclick = () => {
+  if (!confirm("Сбросить все скины к дефолтным настройкам? (Инвентарь сохранится)")) return;
+  skins = JSON.parse(JSON.stringify(DEFAULT_SKINS));
+  saveSkins();
+  renderAdminList();
+  renderInventory();
+  renderSourceSlot();
+  updateTarget();
+  alert("Скины сброшены");
+};
+
+document.getElementById("resetGameBtn").onclick = () => {
+  if (!confirm("Сбросить игровой прогресс? Инвентарь будет пересоздан (5 случайных скинов).")) return;
+  inventory = newGame();
+  saveState();
+  selectedSourceIndex = null;
+  currentTarget = null;
+  renderInventory();
+  renderSourceSlot();
+  renderTargetSlot();
+  updateChanceInfo();
+  updateUpgradeButton();
+  resultEl.textContent = "";
+  alert("Игра сброшена. Стартовые 5 скинов выданы.");
+};
+
+// ===== ИНИЦИАЛИЗАЦИЯ =====
+function init() {
+  skins = loadSkins();
+  const saved = loadState();
+  if (saved && saved.inventory) inventory = saved.inventory;
+  else { inventory = newGame(); saveState(); }
+
+  inventory = inventory.filter(id => skins.some(s => s.id === id));
+
+  renderInventory();
+  renderSourceSlot();
+  renderTargetSlot();
+  renderChanceButtons();
+  updateChanceInfo();
+  updateUpgradeButton();
+}
+init();
 </script>
 </body>
 </html>
